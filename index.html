@@ -1010,6 +1010,9 @@
   <!-- Toast Message -->
   <div id="toast" class="fixed bottom-20 sm:bottom-5 right-5 glass-card px-4 py-2.5 text-xs text-white border-amber-400/40 opacity-0 pointer-events-none transition-opacity duration-200 z-50"></div>
 
+  <!-- Interactive Chart Hover Tooltip -->
+  <div id="chart-tooltip" class="fixed pointer-events-none opacity-0 transition-opacity duration-100 z-[100] px-2.5 py-1.5 rounded-lg bg-[#1A1512]/95 border border-amber-400/50 text-[11px] text-white shadow-xl backdrop-blur-md whitespace-nowrap"></div>
+
   <!-- Floating Bottom Pill Navigation Dock (Mobile Only) -->
   <nav class="mobile-bottom-dock" aria-label="Mobile navigation">
     <button class="dock-btn active" data-tab="overview" onclick="switchTab('overview')">
@@ -1139,45 +1142,79 @@
 
     const FOOD_DB = [
       // Branded / Popular Staples (per serving unless noted as 100g)
-      { keys: ['oikos vanilla', 'oikos triple zero', 'oikos'], kcal: 90, protein: 15.0, perServing: true, tip: '1 cup Oikos Triple Zero Vanilla (150g) ≈ 90 kcal, 15g protein.' },
+      { keys: ['oikos vanilla', 'oikos triple zero', 'oikos pro', 'oikos'], kcal: 90, protein: 15.0, perServing: true, tip: '1 cup Oikos Triple Zero Vanilla (150g) ≈ 90 kcal, 15g protein.' },
       { keys: ['built puff', 'built bar', 'built'], kcal: 140, protein: 17.0, perServing: true, tip: '1 Built Puff Bar (40g) ≈ 140 kcal, 17g protein.' },
+      { keys: ['fairlife core power elite', 'core power elite'], kcal: 230, protein: 42.0, perServing: true, tip: '1 bottle Fairlife Core Power Elite ≈ 230 kcal, 42g protein.' },
+      { keys: ['fairlife core power', 'core power'], kcal: 170, protein: 26.0, perServing: true, tip: '1 bottle Fairlife Core Power ≈ 170 kcal, 26g protein.' },
       { keys: ['fairlife'], kcal: 150, protein: 26.0, perServing: true, tip: '1 bottle Fairlife Nutrition Plan ≈ 150 kcal, 26g protein.' },
+      { keys: ['premier protein'], kcal: 160, protein: 30.0, perServing: true, tip: '1 bottle Premier Protein ≈ 160 kcal, 30g protein.' },
+      { keys: ['barebells', 'barebell'], kcal: 200, protein: 20.0, perServing: true, tip: '1 Barebells Protein Bar ≈ 200 kcal, 20g protein.' },
+      { keys: ['clif bar', 'clif'], kcal: 250, protein: 10.0, perServing: true, tip: '1 Clif Bar ≈ 250 kcal, 10g protein.' },
+      { keys: ['kind bar', 'kind'], kcal: 200, protein: 6.0, perServing: true, tip: '1 KIND Bar ≈ 200 kcal, 6g protein.' },
       { keys: ['quest bar', 'quest'], kcal: 190, protein: 21.0, perServing: true, tip: '1 Quest Bar ≈ 190 kcal, 21g protein.' },
       { keys: ['rxbar', 'rx bar'], kcal: 210, protein: 12.0, perServing: true, tip: '1 RXBAR ≈ 210 kcal, 12g protein.' },
+      { keys: ['dave\'s killer bread', 'daves killer bread'], kcal: 110, protein: 5.0, perServing: true, tip: '1 slice Dave\'s Killer Bread ≈ 110 kcal, 5g protein.' },
+      { keys: ['chobani flip'], kcal: 160, protein: 11.0, perServing: true, tip: '1 Chobani Flip cup ≈ 160 kcal, 11g protein.' },
       { keys: ['chobani'], kcal: 140, protein: 14.0, perServing: true, tip: '1 Chobani Greek Yogurt cup ≈ 140 kcal, 14g protein.' },
+      { keys: ['fage'], kcal: 90, protein: 18.0, perServing: true, tip: '1 serving Fage Total 0% (170g) ≈ 90 kcal, 18g protein.' },
+      { keys: ['chipotle bowl', 'chipotle'], kcal: 700, protein: 45.0, perServing: true, tip: '1 typical Chipotle chicken bowl ≈ 700 kcal, 45g protein.' },
       { keys: ['whole grain toast', 'toast', 'whole wheat bread', 'bread', 'slice'], kcal: 80, protein: 4.0, perServing: true, tip: '1 slice whole grain toast ≈ 80 kcal, 4g protein.' },
-      { keys: ['protein shake', 'whey', 'protein powder', 'scoop'], kcal: 120, protein: 24.0, perServing: true, tip: '1 scoop whey protein ≈ 120 kcal, 24g protein.' },
+      { keys: ['protein shake', 'whey', 'protein powder', 'scoop', 'optimum nutrition'], kcal: 120, protein: 24.0, perServing: true, tip: '1 scoop whey protein ≈ 120 kcal, 24g protein.' },
+      { keys: ['creatine'], kcal: 0, protein: 0.0, perServing: true, tip: '1 scoop creatine ≈ 0 kcal, 0g protein.' },
       { keys: ['bagel'], kcal: 270, protein: 10.0, perServing: true, tip: '1 plain bagel ≈ 270 kcal, 10g protein.' },
+      { keys: ['english muffin'], kcal: 130, protein: 5.0, perServing: true, tip: '1 English muffin ≈ 130 kcal, 5g protein.' },
+      { keys: ['pancake', 'pancakes'], kcal: 175, protein: 4.5, perServing: true, tip: '1 medium pancake ≈ 175 kcal, 4.5g protein.' },
+      { keys: ['waffle', 'waffles'], kcal: 210, protein: 5.0, perServing: true, tip: '1 medium waffle ≈ 210 kcal, 5g protein.' },
       { keys: ['tortilla', 'wrap'], kcal: 140, protein: 4.0, perServing: true, tip: '1 medium tortilla ≈ 140 kcal, 4g protein.' },
       { keys: ['string cheese', 'cheese stick'], kcal: 80, protein: 7.0, perServing: true, tip: '1 string cheese ≈ 80 kcal, 7g protein.' },
-      { keys: ['egg', 'eggs'], kcal: 72, protein: 6.3, perServing: true, tip: '1 large egg ≈ 72 kcal, 6.3g protein.' },
+      { keys: ['hard boiled egg', 'boiled egg', 'egg', 'eggs'], kcal: 72, protein: 6.3, perServing: true, tip: '1 large egg ≈ 72 kcal, 6.3g protein.' },
       { keys: ['egg white', 'egg whites'], kcal: 17, protein: 3.6, perServing: true, tip: '1 large egg white ≈ 17 kcal, 3.6g protein.' },
+      { keys: ['banana muffin', 'blueberry muffin', 'chocolate chip muffin', 'muffin', 'muffins'], kcal: 360, protein: 5.0, perServing: true, tip: '1 medium bakery muffin ≈ 360 kcal, 5g protein.' },
       { keys: ['banana', 'bananas'], kcal: 105, protein: 1.3, perServing: true, tip: '1 medium banana ≈ 105 kcal, 1.3g protein.' },
       { keys: ['apple', 'apples'], kcal: 95, protein: 0.5, perServing: true, tip: '1 medium apple ≈ 95 kcal, 0.5g protein.' },
-      { keys: ['banana muffin', 'blueberry muffin', 'chocolate chip muffin', 'muffin', 'muffins'], kcal: 360, protein: 5.0, perServing: true, tip: '1 medium bakery muffin ≈ 360 kcal, 5g protein.' },
-      { keys: ['blueberries', 'strawberries', 'berries'], kcal: 57, protein: 0.7, tip: '100g berries ≈ 57 kcal, 0.7g protein.' },
+      { keys: ['orange', 'oranges'], kcal: 62, protein: 1.2, perServing: true, tip: '1 medium orange ≈ 62 kcal, 1.2g protein.' },
+      { keys: ['blueberries', 'strawberries', 'raspberries', 'berries'], kcal: 57, protein: 0.7, tip: '100g berries ≈ 57 kcal, 0.7g protein.' },
       { keys: ['peanut butter', 'pb'], kcal: 94, protein: 4.0, perServing: true, tip: '1 tbsp peanut butter ≈ 94 kcal, 4g protein.' },
       { keys: ['almond butter'], kcal: 98, protein: 3.4, perServing: true, tip: '1 tbsp almond butter ≈ 98 kcal, 3.4g protein.' },
+      { keys: ['cream cheese'], kcal: 51, protein: 0.9, perServing: true, tip: '1 tbsp cream cheese ≈ 51 kcal, 0.9g protein.' },
+      { keys: ['honey'], kcal: 64, protein: 0.1, perServing: true, tip: '1 tbsp honey ≈ 64 kcal, 0.1g protein.' },
+      { keys: ['maple syrup', 'syrup'], kcal: 52, protein: 0.0, perServing: true, tip: '1 tbsp maple syrup ≈ 52 kcal, 0g protein.' },
       { keys: ['olive oil', 'oil'], kcal: 119, protein: 0.0, perServing: true, tip: '1 tbsp olive oil ≈ 119 kcal, 0g protein.' },
       { keys: ['butter'], kcal: 102, protein: 0.1, perServing: true, tip: '1 tbsp butter ≈ 102 kcal, 0.1g protein.' },
       { keys: ['avocado'], kcal: 120, protein: 1.5, perServing: true, tip: 'Half medium avocado ≈ 120 kcal, 1.5g protein.' },
+      { keys: ['rice cake', 'rice cakes'], kcal: 35, protein: 0.7, perServing: true, tip: '1 plain rice cake ≈ 35 kcal, 0.7g protein.' },
+      { keys: ['almonds', 'walnuts', 'cashews', 'nuts'], kcal: 165, protein: 6.0, perServing: true, tip: '1 oz (~28g) mixed nuts ≈ 165 kcal, 6g protein.' },
+      { keys: ['granola'], kcal: 120, protein: 3.0, perServing: true, tip: '1/4 cup (~30g) granola ≈ 120 kcal, 3g protein.' },
+      { keys: ['bacon'], kcal: 43, protein: 3.0, perServing: true, tip: '1 slice cooked bacon ≈ 43 kcal, 3g protein.' },
+      { keys: ['sausage'], kcal: 170, protein: 9.0, perServing: true, tip: '1 sausage link/patty ≈ 170 kcal, 9g protein.' },
+      { keys: ['burger', 'hamburger', 'cheeseburger'], kcal: 500, protein: 28.0, perServing: true, tip: '1 typical burger ≈ 500 kcal, 28g protein.' },
+      { keys: ['pizza'], kcal: 285, protein: 12.0, perServing: true, tip: '1 slice cheese/pepperoni pizza ≈ 285 kcal, 12g protein.' },
       // Everyday foods (per 100g)
+      { keys: ['ground beef 93/7', '93/7 beef'], kcal: 176, protein: 26.0, tip: '100g cooked 93/7 ground beef ≈ 176 kcal, 26g protein.' },
+      { keys: ['ground beef 90/10', '90/10 beef'], kcal: 200, protein: 26.0, tip: '100g cooked 90/10 ground beef ≈ 200 kcal, 26g protein.' },
       { keys: ['ground beef', 'beef'], kcal: 254, protein: 26.0, tip: '100g cooked ground beef ≈ 254 kcal, 26g protein.' },
-      { keys: ['chicken breast', 'chicken'], kcal: 165, protein: 31.0, tip: '100g cooked chicken breast ≈ 165 kcal, 31g protein.' },
+      { keys: ['chicken breast', 'grilled chicken', 'chicken'], kcal: 165, protein: 31.0, tip: '100g cooked chicken breast ≈ 165 kcal, 31g protein.' },
+      { keys: ['chicken thigh', 'chicken thighs'], kcal: 209, protein: 26.0, tip: '100g cooked chicken thigh ≈ 209 kcal, 26g protein.' },
       { keys: ['broccoli'], kcal: 34, protein: 2.8, tip: '100g broccoli ≈ 34 kcal, 2.8g protein.' },
       { keys: ['salad', 'lettuce', 'greens', 'spinach'], kcal: 20, protein: 1.4, tip: '100g salad greens ≈ 20 kcal, 1.4g protein.' },
-      { keys: ['white rice', 'brown rice', 'rice'], kcal: 130, protein: 2.7, tip: '100g cooked rice ≈ 130 kcal, 2.7g protein.' },
-      { keys: ['pasta', 'noodles'], kcal: 158, protein: 5.8, tip: '100g cooked pasta ≈ 158 kcal, 5.8g protein.' },
-      { keys: ['steak', 'sirloin', 'ribeye'], kcal: 206, protein: 27.0, tip: '100g cooked steak ≈ 206 kcal, 27g protein.' },
-      { keys: ['ground turkey', 'turkey'], kcal: 170, protein: 22.0, tip: '100g ground turkey ≈ 170 kcal, 22g protein.' },
+      { keys: ['jasmine rice', 'white rice', 'brown rice', 'rice'], kcal: 130, protein: 2.7, tip: '100g cooked rice ≈ 130 kcal, 2.7g protein.' },
+      { keys: ['quinoa'], kcal: 120, protein: 4.4, tip: '100g cooked quinoa ≈ 120 kcal, 4.4g protein.' },
+      { keys: ['pasta', 'spaghetti', 'noodles'], kcal: 158, protein: 5.8, tip: '100g cooked pasta ≈ 158 kcal, 5.8g protein.' },
+      { keys: ['steak', 'sirloin', 'ribeye', 'flank steak'], kcal: 206, protein: 27.0, tip: '100g cooked steak ≈ 206 kcal, 27g protein.' },
+      { keys: ['ground turkey', 'turkey breast', 'turkey'], kcal: 170, protein: 22.0, tip: '100g ground turkey ≈ 170 kcal, 22g protein.' },
+      { keys: ['pork chop', 'pork'], kcal: 231, protein: 25.0, tip: '100g cooked pork ≈ 231 kcal, 25g protein.' },
+      { keys: ['shrimp'], kcal: 99, protein: 24.0, tip: '100g cooked shrimp ≈ 99 kcal, 24g protein.' },
+      { keys: ['tilapia', 'cod', 'white fish'], kcal: 128, protein: 26.0, tip: '100g cooked white fish ≈ 128 kcal, 26g protein.' },
       { keys: ['tuna'], kcal: 132, protein: 28.0, tip: '100g drained tuna ≈ 132 kcal, 28g protein.' },
       { keys: ['oats', 'oatmeal'], kcal: 389, protein: 16.9, tip: '100g dry oats ≈ 389 kcal, 16.9g protein (50g dry ≈ 1/2 cup).' },
       { keys: ['greek yogurt', 'yogurt'], kcal: 73, protein: 10.0, tip: '100g plain Greek yogurt ≈ 73 kcal, 10g protein.' },
       { keys: ['cottage cheese'], kcal: 98, protein: 11.1, tip: '100g cottage cheese ≈ 98 kcal, 11g protein.' },
-      { keys: ['cheese', 'cheddar', 'mozzarella'], kcal: 402, protein: 25.0, tip: '100g cheese ≈ 402 kcal, 25g protein.' },
-      { keys: ['milk'], kcal: 61, protein: 3.2, tip: '100g milk ≈ 61 kcal, 3.2g protein (1 cup ≈ 240g).' },
+      { keys: ['cheese', 'cheddar', 'mozzarella', 'parmesan'], kcal: 402, protein: 25.0, tip: '100g cheese ≈ 402 kcal, 25g protein.' },
+      { keys: ['milk', 'whole milk'], kcal: 61, protein: 3.2, tip: '100g milk ≈ 61 kcal, 3.2g protein (1 cup ≈ 240g).' },
+      { keys: ['almond milk'], kcal: 15, protein: 0.6, tip: '100g almond milk ≈ 15 kcal, 0.6g protein.' },
       { keys: ['salmon'], kcal: 208, protein: 20.4, tip: '100g salmon ≈ 208 kcal, 20.4g protein.' },
-      { keys: ['potato', 'potatoes', 'sweet potato'], kcal: 86, protein: 1.8, tip: '100g cooked potato ≈ 86 kcal, 1.8g protein.' }
+      { keys: ['sweet potato', 'potato', 'potatoes'], kcal: 86, protein: 1.8, tip: '100g cooked potato ≈ 86 kcal, 1.8g protein.' },
+      { keys: ['french fries', 'fries'], kcal: 312, protein: 3.4, tip: '100g french fries ≈ 312 kcal, 3.4g protein.' }
     ];
 
     const WORD_NUMBERS = {
@@ -1204,6 +1241,7 @@
         caloriesDaily: 3000
       },
       customExercises: { Push: [], Pull: [], Legs: [], Cardio: [] },
+      exerciseTargets: {},
       savedMeals: [],
       completedModules: {},
       learningNotes: [],
@@ -1221,6 +1259,23 @@
         el.classList.remove('opacity-100');
         el.classList.add('opacity-0');
       }, 2200);
+    }
+
+    function showChartTooltip(e, text) {
+      const tip = document.getElementById('chart-tooltip');
+      if (!tip) return;
+      tip.textContent = text;
+      tip.style.left = (e.clientX + 12) + 'px';
+      tip.style.top = (e.clientY - 34) + 'px';
+      tip.classList.remove('opacity-0');
+      tip.classList.add('opacity-100');
+    }
+
+    function hideChartTooltip() {
+      const tip = document.getElementById('chart-tooltip');
+      if (!tip) return;
+      tip.classList.remove('opacity-100');
+      tip.classList.add('opacity-0');
     }
 
     function loadState() {
@@ -1374,7 +1429,7 @@
 
           ${areaPath ? `<path d="${areaPath}" fill="url(#${gradId})"/>` : ''}
           ${smoothLine ? `<path d="${smoothLine}" fill="none" stroke="${strokeColor}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="filter: drop-shadow(0 0 6px rgba(255,138,43,0.45));"/>` : ''}
-          ${coords.map(c => `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="2.8" fill="#FFB066" stroke="#1B1714" stroke-width="1.2"><title>${c.label}: ${c.v}${options.unit || ''}</title></circle>`).join('')}
+          ${coords.map(c => `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="3.4" fill="#FFB066" stroke="#1B1714" stroke-width="1.2" class="cursor-pointer" onmousemove="showChartTooltip(event, '${c.label}: ${c.v}${options.unit || ''}')" onmouseleave="hideChartTooltip()"></circle>`).join('')}
         </svg>
         <div class="flex justify-between text-[10px] text-stone-400 mt-1 tabular-nums pl-6">
           <span>${points[0]?.label || ''}</span>
@@ -1447,10 +1502,19 @@
       const calCoords = calPts.map((p, i) => {
         if (p.v === null) return null;
         const x = calPts.length === 1 ? padLeft + plotW / 2 : padLeft + (i / (calPts.length - 1)) * plotW;
-        const norm = Math.min(1, p.v / maxCal) * 0.72;
+        const norm = Math.min(1, p.v / maxCal);
         const y = padTop + plotH - norm * plotH;
         return { x, y, v: p.v, label: p.label };
       }).filter(Boolean);
+
+      const protTicks = [0, 0.25, 0.5, 0.75, 1].map(f => ({
+        y: (padTop + plotH * (1 - f)).toFixed(1),
+        val: Math.round(maxProt * f)
+      }));
+      const calTicks = [0, 0.25, 0.5, 0.75, 1].map(f => ({
+        y: (padTop + plotH * (1 - f)).toFixed(1),
+        val: Math.round(maxCal * f)
+      }));
 
       const protPath = buildSmoothPath(protCoords);
       const calPath = buildSmoothPath(calCoords);
@@ -1459,7 +1523,7 @@
       const nutChartEl = document.getElementById('overview-nutrition-chart');
       if (nutChartEl) {
         nutChartEl.innerHTML = `
-          <svg viewBox="0 0 ${w} ${h}" class="w-full h-24 overflow-visible">
+          <svg viewBox="0 0 ${w} ${h}" class="w-full h-28 overflow-visible">
             <defs>
               <linearGradient id="protGradFill" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stop-color="#FF8A2B" stop-opacity="0.28"/>
@@ -1470,23 +1534,19 @@
             <line x1="${padLeft}" y1="${padTop}" x2="${padLeft}" y2="${padTop + plotH}" stroke="#FF8A2B" stroke-opacity="0.55" stroke-width="1.2"/>
             <line x1="${w - padRight}" y1="${padTop}" x2="${w - padRight}" y2="${padTop + plotH}" stroke="#FFB36B" stroke-opacity="0.5" stroke-width="1.2"/>
             <line x1="${padLeft}" y1="${padTop + plotH}" x2="${w - padRight}" y2="${padTop + plotH}" stroke="rgba(255,220,175,0.22)" stroke-width="1"/>
-            <line x1="${padLeft}" y1="${(padTop + plotH / 2).toFixed(1)}" x2="${w - padRight}" y2="${(padTop + plotH / 2).toFixed(1)}" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 3" stroke-width="1"/>
+            ${[0.25, 0.5, 0.75, 1].map(f => `<line x1="${padLeft}" y1="${(padTop + plotH * (1 - f)).toFixed(1)}" x2="${w - padRight}" y2="${(padTop + plotH * (1 - f)).toFixed(1)}" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 3" stroke-width="1"/>`).join('')}
 
-            <!-- Left Axis Labels (g) -->
-            <text x="${padLeft - 4}" y="${padTop + 3}" text-anchor="end" fill="#FF9E4F" font-size="8" class="tabular-nums">${maxProt}g</text>
-            <text x="${padLeft - 4}" y="${(padTop + plotH / 2 + 3).toFixed(1)}" text-anchor="end" fill="#C2B8AC" font-size="7.5" class="tabular-nums">${Math.round(maxProt / 2)}g</text>
-            <text x="${padLeft - 4}" y="${padTop + plotH + 3}" text-anchor="end" fill="#C2B8AC" font-size="8" class="tabular-nums">0g</text>
+            <!-- Left Axis Labels (Protein g - 5 ticks) -->
+            ${protTicks.map(t => `<text x="${padLeft - 4}" y="${(parseFloat(t.y) + 2.5).toFixed(1)}" text-anchor="end" fill="#FF9E4F" font-size="7" class="tabular-nums">${t.val}g</text>`).join('')}
 
-            <!-- Right Axis Labels (kcal) -->
-            <text x="${w - padRight + 4}" y="${padTop + 3}" text-anchor="start" fill="#FFC58A" font-size="7.5" class="tabular-nums">${maxCal}</text>
-            <text x="${w - padRight + 4}" y="${(padTop + plotH / 2 + 3).toFixed(1)}" text-anchor="start" fill="#A99E92" font-size="7.5" class="tabular-nums">${Math.round(maxCal / 2)}</text>
-            <text x="${w - padRight + 4}" y="${padTop + plotH + 3}" text-anchor="start" fill="#A99E92" font-size="7.5" class="tabular-nums">0</text>
+            <!-- Right Axis Labels (Calories kcal - 5 ticks) -->
+            ${calTicks.map(t => `<text x="${w - padRight + 4}" y="${(parseFloat(t.y) + 2.5).toFixed(1)}" text-anchor="start" fill="#FFC58A" font-size="7" class="tabular-nums">${t.val}</text>`).join('')}
 
             ${protCoords.length > 1 ? `<path d="${protPath} L ${protCoords[protCoords.length - 1].x.toFixed(1)} ${(padTop + plotH).toFixed(1)} L ${protCoords[0].x.toFixed(1)} ${(padTop + plotH).toFixed(1)} Z" fill="url(#protGradFill)"/>` : ''}
             ${calPath ? `<path d="${calPath}" fill="none" stroke="#FFB36B" stroke-width="2" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round"/>` : ''}
             ${protPath ? `<path d="${protPath}" fill="none" stroke="#FF8A2B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="filter: drop-shadow(0 0 6px rgba(255,138,43,0.45));"/>` : ''}
-            ${protCoords.map(c => `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="2.6" fill="#FF8A2B" stroke="#1B1714" stroke-width="1.1"><title>${c.label}: ${c.v}g protein</title></circle>`).join('')}
-            ${calCoords.map(c => `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="2.2" fill="#FFB36B" stroke="#1B1714" stroke-width="1"><title>${c.label}: ${c.v} kcal</title></circle>`).join('')}
+            ${protCoords.map(c => `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="3.4" fill="#FF8A2B" stroke="#1B1714" stroke-width="1.1" class="cursor-pointer" onmousemove="showChartTooltip(event, '${c.label} • Protein = ${c.v}g')" onmouseleave="hideChartTooltip()"></circle>`).join('')}
+            ${calCoords.map(c => `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="3.2" fill="#FFB36B" stroke="#1B1714" stroke-width="1" class="cursor-pointer" onmousemove="showChartTooltip(event, '${c.label} • Calories = ${c.v} kcal')" onmouseleave="hideChartTooltip()"></circle>`).join('')}
           </svg>
           <div class="flex justify-between text-[10px] text-stone-400 mt-1 tabular-nums px-6">
             <span>${last14[0]?.label || ''}</span>
@@ -1918,6 +1978,12 @@
       saveState();
     }
 
+    function updateExerciseTarget(id, val) {
+      if (!state.exerciseTargets) state.exerciseTargets = {};
+      state.exerciseTargets[id] = val.trim();
+      saveState('Sets/reps updated');
+    }
+
     function addCustomExercise() {
       const inp = document.getElementById('new-exercise-input');
       const name = inp.value.trim();
@@ -2023,13 +2089,14 @@
 
       document.getElementById('exercise-list').innerHTML = list.map(ex => {
         const e = d.exercises[ex.id] || { done: false, value: '' };
+        const customTarget = (state.exerciseTargets && state.exerciseTargets[ex.id]) || ex.target;
         return `
           <div class="ledger-row !cursor-default">
-            <div class="flex items-center gap-3 flex-1 cursor-pointer" onclick="toggleExercise('${ex.id}')">
-              ${checkboxSvg(e.done)}
-              <div>
-                <div class="text-sm ${e.done ? 'line-through text-stone-400' : 'text-white'}">${ex.name} ${ex.isCustom ? `<button onclick="deleteCustomExercise(event,'${ex.id}')" class="ml-2 text-stone-400 hover:text-red-400">&times;</button>` : ''}</div>
-                <div class="text-[11px] text-stone-400">${ex.target}</div>
+            <div class="flex items-center gap-3 flex-1 min-w-0">
+              <div class="cursor-pointer shrink-0" onclick="toggleExercise('${ex.id}')">${checkboxSvg(e.done)}</div>
+              <div class="min-w-0 flex-1">
+                <div class="text-sm cursor-pointer ${e.done ? 'line-through text-stone-400' : 'text-white'}" onclick="toggleExercise('${ex.id}')">${ex.name} ${ex.isCustom ? `<button onclick="deleteCustomExercise(event,'${ex.id}')" class="ml-2 text-stone-400 hover:text-red-400">&times;</button>` : ''}</div>
+                <input type="text" class="bg-transparent text-[11px] text-amber-200/80 border-b border-transparent hover:border-white/20 focus:border-amber-400 outline-none w-24 mt-0.5 tabular-nums" value="${customTarget}" placeholder="sets x reps" onchange="updateExerciseTarget('${ex.id}', this.value)" title="Click to edit sets/reps" />
               </div>
             </div>
             <input type="text" class="field-input !w-24 tabular-nums" value="${e.value || ''}" placeholder="${ex.unit}" onchange="updateExerciseVal('${ex.id}', this.value)" />
@@ -2104,12 +2171,18 @@
         const gMatch = lower.match(/(\d+(?:\.\d+)?)\s*(?:g|grams?)\b/);
         const ozMatch = lower.match(/(\d+(?:\.\d+)?)\s*(?:oz|ounces?)\b/);
         const lbMatch = lower.match(/(\d+(?:\.\d+)?)\s*(?:lb|lbs|pounds?)\b/);
-        // Match leading numeric or word count (e.g., "2 eggs", "two toast", "1.5 built bar")
+        // Match explicit multipliers like "muffin x 2", "x2", "2x", or leading numeric/word counts
+        const trailingMultMatch = lower.match(/(?:x|×|\*)\s*(\d+(?:\.\d+)?)\b/);
+        const leadingMultMatch = lower.match(/\b(\d+(?:\.\d+)?)\s*(?:x|×|\*)\b/);
         const digitCountMatch = lower.match(/(?:^|\s)(\d+(?:\.\d+)?)(?=\s|$)/);
         const wordCountMatch = lower.match(/\b(one|two|three|four|five|six|seven|eight|nine|ten|half|a|an)\b/);
-        const qty = digitCountMatch
-          ? parseFloat(digitCountMatch[1])
-          : (wordCountMatch ? WORD_NUMBERS[wordCountMatch[1]] : 1);
+        const qty = trailingMultMatch
+          ? parseFloat(trailingMultMatch[1])
+          : leadingMultMatch
+            ? parseFloat(leadingMultMatch[1])
+            : digitCountMatch
+              ? parseFloat(digitCountMatch[1])
+              : (wordCountMatch ? WORD_NUMBERS[wordCountMatch[1]] : 1);
 
         // Sort keys by length descending so more specific phrases match first (e.g., "egg white" before "egg")
         const found = FOOD_DB.find(f => f.keys.some(k => lower.includes(k)));
@@ -2228,6 +2301,15 @@
       saveState('Preset meal removed');
     }
 
+    function updatePresetCategory(id, newCat) {
+      const m = state.savedMeals.find(x => x.id === id);
+      if (m) {
+        m.category = newCat;
+        renderNutrition();
+        saveState(`Moved "${m.name}" to ${newCat}`);
+      }
+    }
+
     function removeFoodLog(id) {
       const d = getDay(state.selectedDate);
       d.foodLogs = d.foodLogs.filter(f => f.id !== id);
@@ -2267,9 +2349,11 @@
         : filteredPresets.map(m => `
         <div class="ledger-row !cursor-default">
           <div class="min-w-0 flex-1">
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
               <span class="text-sm text-white truncate">${m.name}</span>
-              <span class="text-[9px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-white/10 text-amber-200/90 shrink-0">${m.category || 'Snacks'}</span>
+              <select onchange="updatePresetCategory('${m.id}', this.value)" class="bg-white/10 border border-white/15 rounded px-1.5 py-0.5 text-[9px] uppercase tracking-wider text-amber-200 outline-none cursor-pointer">
+                ${PRESET_CATEGORIES.filter(c => c !== 'All').map(c => `<option value="${c}" class="bg-[#1E1814] text-white" ${(m.category || 'Snacks') === c ? 'selected' : ''}>${c}</option>`).join('')}
+              </select>
             </div>
             <div class="text-[11px] text-stone-400 tabular-nums">${m.calories} kcal • ${m.protein}g protein (per 1×)</div>
           </div>
