@@ -1,0 +1,2566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Life & Habit Tracker 2027</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-obsidian: #1B1714;
+      --glass-surface: rgba(48, 41, 35, 0.56);
+      --glass-surface-strong: rgba(58, 50, 42, 0.78);
+      --glass-border: rgba(255, 232, 200, 0.20);
+      --glass-border-hover: rgba(255, 160, 72, 0.45);
+      --ink-primary: #FAF7F2;
+      --ink-muted: #C2B8AC;
+      --accent-amber: #F58529;
+      --accent-glow: rgba(245, 133, 41, 0.45);
+      --accent-gold: #E5C391;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Inter', sans-serif;
+      color: var(--ink-primary);
+      background-color: var(--bg-obsidian);
+      background-image:
+        radial-gradient(circle at 72% 18%, rgba(229, 195, 145, 0.34) 0%, rgba(27, 23, 20, 0) 48%),
+        radial-gradient(circle at 60% 82%, rgba(245, 133, 41, 0.30) 0%, rgba(27, 23, 20, 0) 50%),
+        radial-gradient(circle at 12% 88%, rgba(217, 155, 82, 0.26) 0%, rgba(27, 23, 20, 0) 45%),
+        linear-gradient(135deg, #211C17 0%, #2C241D 50%, #1B1714 100%);
+      background-attachment: fixed;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Remove default browser number stepper arrows (up/down sliders) */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+      appearance: textfield;
+    }
+
+    /* Theme native date, time & select dropdown pickers to match dark obsidian/amber glass */
+    input[type="date"],
+    input[type="time"],
+    select.field-input {
+      color-scheme: dark;
+      background-color: rgba(24, 19, 15, 0.85);
+    }
+    input[type="date"]::-webkit-calendar-picker-indicator,
+    input[type="time"]::-webkit-calendar-picker-indicator {
+      filter: invert(0.85) sepia(0.35) saturate(2.5) hue-rotate(340deg);
+      opacity: 0.85;
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+    input[type="date"]::-webkit-calendar-picker-indicator:hover,
+    input[type="time"]::-webkit-calendar-picker-indicator:hover {
+      opacity: 1;
+      transform: scale(1.08);
+    }
+    select.field-input option {
+      background-color: #1E1814;
+      color: #FAF7F2;
+    }
+    select.field-input option:checked {
+      background-color: #F58529;
+      color: #11100E;
+    }
+
+    .display-font {
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    .glass-card {
+      background: var(--glass-surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(255, 215, 165, 0.22);
+    }
+
+    .glass-pill {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 232, 200, 0.14);
+      backdrop-filter: blur(10px);
+      border-radius: 9999px;
+    }
+
+    .btn-primary-white {
+      background: #F5F2EC;
+      color: #11100E;
+      font-weight: 600;
+      border-radius: 9999px;
+      transition: all 0.2s ease;
+    }
+    .btn-primary-white:hover {
+      background: #FFFFFF;
+      transform: translateY(-1px);
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-amber {
+      background: linear-gradient(135deg, #F58529 0%, #D96518 100%);
+      color: #FFFFFF;
+      font-weight: 600;
+      border-radius: 10px;
+      box-shadow: 0 4px 18px rgba(245, 133, 41, 0.35);
+      transition: all 0.2s ease;
+    }
+    .btn-amber:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .nav-link {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(247, 244, 239, 0.6);
+      padding: 8px 14px;
+      border-radius: 9999px;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .nav-link:hover {
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .nav-link.active {
+      color: #11100E;
+      background: #F5F2EC;
+      font-weight: 600;
+    }
+
+    .field-input {
+      background: rgba(12, 10, 9, 0.55);
+      border: 1px solid rgba(255, 232, 200, 0.16);
+      color: var(--ink-primary);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 13px;
+      outline: none;
+      width: 100%;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .field-input:focus {
+      border-color: var(--accent-amber);
+      box-shadow: 0 0 0 2px rgba(245, 133, 41, 0.22);
+    }
+    .field-input::placeholder {
+      color: rgba(169, 160, 149, 0.6);
+    }
+
+    .ledger-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 232, 200, 0.07);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .ledger-row:hover {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(245, 133, 41, 0.35);
+    }
+
+    .progress-track {
+      height: 5px;
+      width: 100%;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #D9B37C 0%, #F58529 100%);
+      box-shadow: 0 0 10px rgba(245, 133, 41, 0.6);
+      transition: width 0.35s ease;
+    }
+
+    .amber-ring {
+      box-shadow: 0 0 28px rgba(245, 133, 41, 0.35), inset 0 0 18px rgba(245, 133, 41, 0.18);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeUp 0.25s ease; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    /* Google Calendar-inspired Day Timeline (Glassmorphism Edition) */
+    .gcal-timeline {
+      position: relative;
+      height: 760px;
+      overflow-y: auto;
+      border-radius: 14px;
+      background: rgba(15, 12, 10, 0.35);
+      border: 1px solid rgba(255, 232, 200, 0.10);
+      padding: 8px 8px 8px 0;
+    }
+    .gcal-timeline::-webkit-scrollbar { width: 6px; }
+    .gcal-timeline::-webkit-scrollbar-thumb { background: rgba(245, 133, 41, 0.35); border-radius: 999px; }
+    .gcal-hour-row {
+      position: relative;
+      height: 44px;
+      display: flex;
+      align-items: flex-start;
+    }
+    .gcal-hour-label {
+      width: 52px;
+      flex-shrink: 0;
+      text-align: right;
+      padding-right: 10px;
+      font-size: 10px;
+      color: rgba(194, 184, 172, 0.72);
+      transform: translateY(-6px);
+      font-variant-numeric: tabular-nums;
+    }
+    .gcal-hour-line {
+      flex: 1;
+      height: 100%;
+      border-top: 1px solid rgba(255, 232, 200, 0.08);
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .gcal-hour-line:hover {
+      background: rgba(245, 133, 41, 0.06);
+    }
+    .gcal-event-block {
+      position: absolute;
+      left: 58px;
+      right: 10px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(245, 133, 41, 0.28) 0%, rgba(217, 155, 82, 0.18) 100%);
+      border: 1px solid rgba(245, 133, 41, 0.55);
+      border-left: 3.5px solid #F58529;
+      backdrop-filter: blur(12px);
+      padding: 6px 10px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      overflow: hidden;
+      z-index: 2;
+    }
+    .gcal-event-block:hover {
+      background: linear-gradient(135deg, rgba(245, 133, 41, 0.40) 0%, rgba(217, 155, 82, 0.26) 100%);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), 0 0 12px rgba(245, 133, 41, 0.28);
+      z-index: 4;
+    }
+    .gcal-event-block.done {
+      opacity: 0.55;
+      border-left-color: #9ca3af;
+      border-color: rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .gcal-now-line {
+      position: absolute;
+      left: 52px;
+      right: 6px;
+      height: 2px;
+      background: #F58529;
+      box-shadow: 0 0 8px rgba(245, 133, 41, 0.9);
+      z-index: 3;
+      pointer-events: none;
+    }
+    .gcal-now-line::before {
+      content: '';
+      position: absolute;
+      left: -4px;
+      top: -4px;
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: #F58529;
+      box-shadow: 0 0 10px #F58529;
+    }
+
+    /* Mobile Phone Optimization (compact buttons, text & boxes on screens <= 640px) */
+    @media (max-width: 640px) {
+      body { padding: 8px 8px 84px 8px !important; }
+      .max-w-7xl.glass-card {
+        padding: 12px !important;
+        border-radius: 22px !important;
+      }
+      header {
+        gap: 8px !important;
+        padding-bottom: 10px !important;
+        margin-bottom: 12px !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        text-align: center !important;
+      }
+      .header-brand {
+        justify-content: center !important;
+      }
+      .header-controls {
+        width: 100% !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 8px !important;
+      }
+      .header-date-row,
+      .header-json-row {
+        justify-content: center !important;
+      }
+      .desktop-nav {
+        display: none !important;
+      }
+      .mobile-bottom-dock {
+        display: flex !important;
+      }
+      .nav-link {
+        font-size: 10px !important;
+        padding: 5px 9px !important;
+        letter-spacing: 0.04em !important;
+      }
+      .glass-card {
+        border-radius: 16px;
+        padding: 14px !important;
+      }
+      .ledger-row {
+        padding: 9px 11px !important;
+        gap: 8px !important;
+        border-radius: 12px !important;
+      }
+      .field-input {
+        padding: 7px 10px !important;
+        font-size: 12px !important;
+        border-radius: 10px !important;
+      }
+      .btn-amber, .btn-primary-white {
+        padding: 7px 12px !important;
+        font-size: 11px !important;
+        border-radius: 9999px !important;
+      }
+      .gcal-timeline {
+        height: 420px !important;
+      }
+      .gcal-hour-row {
+        height: 38px;
+      }
+      .gcal-hour-label {
+        width: 44px;
+        font-size: 9px;
+        padding-right: 6px;
+      }
+      .gcal-event-block {
+        left: 48px;
+        padding: 4px 8px;
+      }
+      .amber-ring {
+        width: 126px !important;
+        height: 126px !important;
+      }
+      .amber-ring svg {
+        width: 126px !important;
+        height: 126px !important;
+      }
+      #hero-ring-pct {
+        font-size: 1.75rem !important;
+      }
+      h1.display-font {
+        font-size: 1.35rem !important;
+      }
+      h2.display-font {
+        font-size: 1rem !important;
+      }
+      #water-grid button {
+        height: 34px !important;
+        font-size: 10px !important;
+        border-radius: 10px !important;
+      }
+      #piano-rating-btns button {
+        width: 34px !important;
+        height: 34px !important;
+        font-size: 12px !important;
+      }
+    }
+
+    /* Floating Mobile Bottom Navigation Dock (inspired by Daily Me reference) */
+    .mobile-bottom-dock {
+      display: none;
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      z-index: 60;
+      background: rgba(18, 15, 13, 0.94);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 232, 200, 0.16);
+      border-radius: 9999px;
+      padding: 6px 8px;
+      align-items: center;
+      justify-content: space-around;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.65);
+    }
+    .dock-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 6px 10px;
+      border-radius: 9999px;
+      color: rgba(247, 244, 239, 0.55);
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      transition: all 0.2s ease;
+    }
+    .dock-btn svg { width: 17px; height: 17px; }
+    .dock-btn.active {
+      background: #F58529;
+      color: #11100E;
+      font-weight: 600;
+      box-shadow: 0 0 14px rgba(245, 133, 41, 0.55);
+    }
+  </style>
+</head>
+<body class="p-3 sm:p-6">
+
+  <!-- Outer Framed Canvas matching reference aesthetic -->
+  <div class="max-w-7xl mx-auto glass-card p-4 sm:p-7 border border-amber-100/15" style="border-radius: 26px;">
+
+    <!-- Top Navigation Bar -->
+    <header class="flex flex-wrap items-center justify-between gap-4 pb-5 mb-6 border-b border-amber-100/10">
+      <div class="header-brand flex items-center gap-3">
+        <!-- Geometric Icon -->
+        <div class="w-9 h-9 rounded-full bg-white text-black flex items-center justify-center shadow-lg">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="display-font text-sm font-semibold tracking-wider uppercase text-white">Almanac 2027</div>
+          <div class="text-[11px] text-stone-400 tracking-wide" id="sync-status-text">Local Auto-Save Active</div>
+        </div>
+      </div>
+      <!-- Main Tabs (Desktop) -->
+      <nav class="desktop-nav flex flex-wrap items-center gap-1 glass-pill p-1">
+        <button class="nav-link active" data-tab="overview" onclick="switchTab('overview')">Overview</button>
+        <button class="nav-link" data-tab="calendar" onclick="switchTab('calendar')">Calendar</button>
+        <button class="nav-link" data-tab="training" onclick="switchTab('training')">Workouts</button>
+        <button class="nav-link" data-tab="nutrition" onclick="switchTab('nutrition')">Nutrition</button>
+        <button class="nav-link" data-tab="piano" onclick="switchTab('piano')">Piano</button>
+        <button class="nav-link" data-tab="learning" onclick="switchTab('learning')">Learning</button>
+      </nav>
+
+      <!-- Date Selector & Backup -->
+      <div class="header-controls flex items-center gap-2">
+        <div class="header-date-row flex items-center gap-2">
+          <button onclick="shiftDate(-1)" class="glass-pill w-8 h-8 flex items-center justify-center text-stone-300 hover:text-white" title="Previous day">&larr;</button>
+          <input type="date" id="date-picker" class="field-input !w-auto !py-1.5 text-xs tabular-nums" onchange="setSelectedDate(this.value)" />
+          <button onclick="shiftDate(1)" class="glass-pill w-8 h-8 flex items-center justify-center text-stone-300 hover:text-white" title="Next day">&rarr;</button>
+        </div>
+        <div class="header-json-row flex items-center gap-2">
+          <button onclick="exportBackup()" class="glass-pill px-3 py-1.5 text-[11px] text-amber-200 hover:bg-white/10 whitespace-nowrap">Export JSON</button>
+          <label class="glass-pill px-3 py-1.5 text-[11px] text-stone-200 hover:bg-white/10 cursor-pointer whitespace-nowrap">
+            Import JSON
+            <input type="file" accept=".json,application/json" class="hidden" onchange="importBackup(event)" />
+          </label>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================================================================
+         TAB 1: OVERVIEW
+         ================================================================ -->
+    <section id="tab-overview" class="tab-panel active">
+      <!-- Centered Full-Width Header so both columns align at the top -->
+      <div class="text-center mb-6 px-1">
+        <h1 class="display-font text-2xl sm:text-3xl font-semibold text-white">Daily Command Center</h1>
+        <p class="text-xs text-stone-400 mt-1" id="hero-date-subtitle">Active date • All checkoffs auto-save to your browser.</p>
+      </div>
+
+      <!-- Balanced Two-Column Main Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+
+        <!-- Left Column (5 cols): Glowing Completion Ring + Weekly Velocity -->
+        <div class="lg:col-span-5 flex flex-col gap-4">
+          <!-- Big Glowing Amber Daily Ring Card -->
+          <div class="glass-card p-5">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-medium text-stone-200">Daily Completion</span>
+              <span class="w-6 h-6 rounded-md bg-white/5 border border-white/10 flex items-center justify-center text-stone-400 text-xs">↗</span>
+            </div>
+            <div class="flex items-center justify-center py-3">
+              <div class="relative w-36 h-36 rounded-full amber-ring flex items-center justify-center">
+                <svg class="w-36 h-36 -rotate-90" viewBox="0 0 120 120">
+                  <circle cx="60" cy="60" r="52" fill="rgba(245,133,41,0.12)" stroke="rgba(255,255,255,0.08)" stroke-width="8"/>
+                  <circle id="hero-ring-arc" cx="60" cy="60" r="52" fill="none" stroke="#F58529" stroke-width="8" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" style="transition: stroke-dashoffset 0.4s ease;"/>
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                  <span id="hero-ring-pct" class="display-font text-3xl font-bold text-white tabular-nums">0%</span>
+                  <span class="text-[10px] uppercase tracking-widest text-amber-200/80">Today</span>
+                </div>
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-2 pt-3 border-t border-white/10 text-center">
+              <div>
+                <div class="display-font text-sm font-semibold text-white tabular-nums" id="kpi-piano-streak">0d</div>
+                <div class="text-[10px] text-stone-400">Piano Streak</div>
+              </div>
+              <div>
+                <div class="display-font text-sm font-semibold text-white tabular-nums" id="kpi-workout-streak">0d</div>
+                <div class="text-[10px] text-stone-400">Workout</div>
+              </div>
+              <div>
+                <div class="display-font text-sm font-semibold text-white tabular-nums" id="kpi-mobility-streak">0d</div>
+                <div class="text-[10px] text-stone-400">Mobility</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Weekly Progress Card -->
+          <div class="glass-card p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-medium text-stone-200">Weekly Velocity</span>
+              <span class="text-[10px] uppercase tracking-wider text-amber-300">Active Week</span>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1.5">
+                <span class="text-stone-300">Workouts</span>
+                <span class="text-white tabular-nums" id="kpi-workout-weekly">0 / 6</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" id="bar-workout-weekly" style="width:0%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1.5">
+                <span class="text-stone-300">Piano Practice</span>
+                <span class="text-white tabular-nums" id="kpi-piano-weekly">0 / 6</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" id="bar-piano-weekly" style="width:0%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1.5">
+                <span class="text-stone-300">Learning Hub</span>
+                <span class="text-white tabular-nums" id="kpi-learning-weekly">0 / 4</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" id="bar-learning-weekly" style="width:0%"></div></div>
+            </div>
+          </div>
+
+          <!-- Quick Status Card -->
+          <div class="glass-card p-4 flex items-center justify-between">
+            <div>
+              <div class="text-xs text-stone-400">Hydration &amp; Fuel</div>
+              <div class="text-sm font-medium text-white tabular-nums mt-0.5" id="overview-fuel-summary">0 oz • 0 kcal</div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-amber-400 shadow-[0_0_8px_#f58529]"></span>
+              <span class="text-xs text-amber-200 tabular-nums" id="overview-protein-summary">0g protein</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column (7 cols): 14-Day Trend Line Graphs -->
+        <div class="lg:col-span-7 flex flex-col justify-between gap-4">
+          <!-- Sleep Hours Input & 14-Day Line Graph Card -->
+          <div class="glass-card p-4 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <div class="text-[10px] uppercase tracking-widest text-amber-300/80">14-Day Line Trend</div>
+                <h3 class="display-font text-sm font-medium text-white">Sleep Hours</h3>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <input type="number" id="sleep-hours-input" class="field-input !w-16 !py-1 text-center text-xs tabular-nums" min="0" max="24" step="0.5" placeholder="hrs" onchange="updateSleepHours(this.value)" />
+                <span class="text-[11px] text-stone-400">hrs</span>
+              </div>
+            </div>
+            <div id="overview-sleep-chart" class="rounded-xl bg-black/30 border border-white/10 p-2.5"></div>
+          </div>
+
+          <!-- Protein & Calorie Intake 14-Day Line Graph Card -->
+          <div class="glass-card p-4 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <div class="text-[10px] uppercase tracking-widest text-amber-300/80">14-Day Line Trend</div>
+                <h3 class="display-font text-sm font-medium text-white">Protein &amp; Calories</h3>
+              </div>
+              <div class="flex items-center gap-3 text-[10px]">
+                <span class="flex items-center gap-1 text-[#FF8A2B] font-medium"><span class="w-2 h-2 rounded-full bg-[#FF8A2B] inline-block shadow-[0_0_6px_#FF8A2B]"></span>Protein (L)</span>
+                <span class="flex items-center gap-1 text-[#FFB36B] font-medium"><span class="w-2 h-2 rounded-full bg-[#FFB36B] inline-block"></span>kcal (R)</span>
+              </div>
+            </div>
+            <div id="overview-nutrition-chart" class="rounded-xl bg-black/35 border border-white/10 p-2.5"></div>
+          </div>
+
+          <!-- Daily Core Habits Completion 14-Day Line Graph Card -->
+          <div class="glass-card p-4 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <div class="text-[10px] uppercase tracking-widest text-amber-300/80">14-Day Line Trend</div>
+                <h3 class="display-font text-sm font-medium text-white">Core Habits Done</h3>
+              </div>
+              <span class="text-[10px] text-stone-400 tabular-nums" id="overview-habits-trend-label">0 / 6 today</span>
+            </div>
+            <div id="overview-habits-chart" class="rounded-xl bg-black/30 border border-white/10 p-2.5"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full-Width Bottom Row: Core Checkoffs + Customize Targets -->
+      <div class="mt-6 flex flex-col gap-5">
+        <!-- Daily Checkoff Ledger -->
+        <div class="glass-card p-5">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <div class="text-[11px] uppercase tracking-widest text-amber-300/80">Daily Ledger</div>
+              <h2 class="display-font text-lg font-medium text-white">Today's Core Checkoffs</h2>
+            </div>
+            <span class="text-xs text-stone-400" id="daily-completion-label">0 / 6 done</span>
+          </div>
+          <div id="overview-daily-checklist" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+        </div>
+
+        <!-- Editable Weekly Goals -->
+        <div class="glass-card p-4 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <div class="text-[11px] uppercase tracking-widest text-amber-300/80">Customize Targets</div>
+            <div class="text-xs text-stone-400">Updates all progress rings &amp; bars live.</div>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 text-xs text-stone-300">
+            <label class="flex items-center gap-1.5">Workouts/wk <input type="number" id="goal-workout-input" class="field-input !w-16 !py-1.5 text-center tabular-nums" min="1" max="7" onchange="updateGoal('workoutWeekly', this.value)"></label>
+            <label class="flex items-center gap-1.5">Piano/wk <input type="number" id="goal-piano-input" class="field-input !w-16 !py-1.5 text-center tabular-nums" min="1" max="7" onchange="updateGoal('pianoWeekly', this.value)"></label>
+            <label class="flex items-center gap-1.5">Learn/wk <input type="number" id="goal-learning-input" class="field-input !w-16 !py-1.5 text-center tabular-nums" min="1" max="7" onchange="updateGoal('learningWeekly', this.value)"></label>
+            <label class="flex items-center gap-1.5">Protein(g) <input type="number" id="goal-protein-input" class="field-input !w-20 !py-1.5 text-center tabular-nums" min="50" max="400" onchange="updateGoal('proteinDaily', this.value)"></label>
+            <label class="flex items-center gap-1.5">kcal <input type="number" id="goal-calories-input" class="field-input !w-24 !py-1.5 text-center tabular-nums" min="1000" max="6000" step="50" onchange="updateGoal('caloriesDaily', this.value)"></label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         TAB 1B: CALENDAR (Dedicated Tab)
+         ================================================================ -->
+    <section id="tab-calendar" class="tab-panel">
+      <div class="glass-card p-5 flex flex-col">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <div class="text-[11px] uppercase tracking-widest text-amber-300/80">Daily Schedule</div>
+            <h2 class="display-font text-lg font-medium text-white">Today's Calendar</h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <label class="glass-pill px-3 py-1.5 text-[11px] text-amber-200 hover:bg-white/10 cursor-pointer flex items-center gap-1.5" title="Import .ics file exported from Google or Apple Calendar">
+              <span>&#8681; Import .ics</span>
+              <input type="file" accept=".ics,text/calendar" class="hidden" onchange="importICS(event)" />
+            </label>
+            <span class="text-xs text-stone-400" id="calendar-count-label">0 events</span>
+          </div>
+        </div>
+
+        <!-- Quick Add Bar -->
+        <div class="flex flex-col sm:flex-row gap-2 mb-3">
+          <input type="time" id="cal-event-time" class="field-input sm:!w-28 tabular-nums" value="09:00" />
+          <select id="cal-event-duration" class="field-input sm:!w-24 tabular-nums" title="Duration">
+            <option value="30">30m</option>
+            <option value="60" selected>1h</option>
+            <option value="90">1.5h</option>
+            <option value="120">2h</option>
+          </select>
+          <input type="text" id="cal-event-title" class="field-input flex-1" placeholder="Add event (or click any hour below)..." onkeydown="if(event.key==='Enter') addCalendarEvent()" />
+          <button onclick="addCalendarEvent()" class="btn-amber px-4 py-2 text-xs whitespace-nowrap">+ Add</button>
+        </div>
+
+        <!-- Inline Event Editor Drawer (hidden until an event is selected) -->
+        <div id="cal-editor-bar" class="hidden mb-3 p-3 rounded-xl bg-black/45 border border-amber-400/35 flex flex-wrap items-center gap-2">
+          <input type="hidden" id="edit-ev-id" />
+          <input type="time" id="edit-ev-time" class="field-input !w-28 !py-1.5 tabular-nums" />
+          <select id="edit-ev-duration" class="field-input !w-20 !py-1.5 tabular-nums">
+            <option value="30">30m</option>
+            <option value="60">1h</option>
+            <option value="90">1.5h</option>
+            <option value="120">2h</option>
+          </select>
+          <input type="text" id="edit-ev-title" class="field-input flex-1 min-w-[140px] !py-1.5" placeholder="Event title" />
+          <button onclick="saveEditedEvent()" class="btn-amber px-3 py-1.5 text-xs">Save</button>
+          <button onclick="moveEditedEvent(1)" class="glass-pill px-2.5 py-1.5 text-[11px] text-amber-200 hover:bg-white/10" title="Move to next day">&rarr; Tomorrow</button>
+          <button onclick="toggleEditedEventDone()" class="glass-pill px-2.5 py-1.5 text-[11px] text-stone-200 hover:bg-white/10">Done</button>
+          <a id="edit-ev-gcal" href="#" target="_blank" rel="noopener" class="glass-pill px-2.5 py-1.5 text-[11px] text-amber-200 hover:bg-white/10">+ GCal</a>
+          <button onclick="deleteEditedEvent()" class="text-stone-400 hover:text-red-400 px-1.5 text-sm" title="Delete">&times;</button>
+          <button onclick="closeEventEditor()" class="text-stone-400 hover:text-white px-1 text-xs">Close</button>
+        </div>
+
+        <!-- Hourly Google Calendar Timeline -->
+        <div id="overview-calendar-timeline" class="gcal-timeline flex-1" style="height: 520px;"></div>
+
+        <div class="text-[11px] text-stone-500 mt-3">
+          Click any empty hour to pre-fill the time, click any event block to edit, check off, move to tomorrow, or send to <span class="text-amber-300">+ GCal</span>.
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         TAB 2: WORKOUTS & TRAINING
+         ================================================================ -->
+    <section id="tab-training" class="tab-panel">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left Column: Mode, Splits, Exercise Ledger & Progression -->
+        <div class="lg:col-span-7 flex flex-col gap-5">
+          <div class="glass-card p-5">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <div>
+                <div class="text-[11px] uppercase tracking-widest text-amber-300/80">Training Ledger</div>
+                <h2 class="display-font text-xl font-medium text-white">Workout Session</h2>
+              </div>
+              <div class="flex items-center gap-1 glass-pill p-1">
+                <button id="mode-gym-btn" class="nav-link active !py-1.5 !px-3" onclick="setTrainingMode('gym')">Gym</button>
+                <button id="mode-vacation-btn" class="nav-link !py-1.5 !px-3" onclick="setTrainingMode('vacation')">Vacation</button>
+              </div>
+            </div>
+
+            <!-- Split Selector Tabs -->
+            <div id="split-tabs" class="flex flex-wrap gap-2 mb-4">
+              <button class="split-btn glass-pill px-4 py-1.5 text-xs font-medium bg-white text-black transition-all" data-split="Push" onclick="setSplit('Push')">Push</button>
+              <button class="split-btn glass-pill px-4 py-1.5 text-xs font-medium text-stone-300 hover:text-white transition-all" data-split="Pull" onclick="setSplit('Pull')">Pull</button>
+              <button class="split-btn glass-pill px-4 py-1.5 text-xs font-medium text-stone-300 hover:text-white transition-all" data-split="Legs" onclick="setSplit('Legs')">Legs</button>
+              <button class="split-btn glass-pill px-4 py-1.5 text-xs font-medium text-stone-300 hover:text-white transition-all" data-split="Cardio" onclick="setSplit('Cardio')">Cardio</button>
+            </div>
+
+            <!-- Exercises List -->
+            <div id="exercise-list" class="space-y-2 mb-4"></div>
+
+            <!-- Add Custom Exercise -->
+            <div class="flex gap-2 pt-3 border-t border-white/10">
+              <input type="text" id="new-exercise-input" class="field-input" placeholder="Add custom exercise to current split..." onkeydown="if(event.key==='Enter') addCustomExercise()" />
+              <button onclick="addCustomExercise()" class="btn-amber px-4 py-2 text-xs whitespace-nowrap">+ Add</button>
+            </div>
+          </div>
+
+          <!-- Progression Chart -->
+          <div class="glass-card p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <div class="text-[11px] uppercase tracking-widest text-amber-300/80">Strength Curve</div>
+                <h3 class="display-font text-base text-white">Exercise Progression</h3>
+              </div>
+              <select id="progression-select" class="field-input !w-auto !py-1.5 text-xs" onchange="setProgressionExercise(this.value)"></select>
+            </div>
+            <div id="progression-chart-container" class="glass-card p-4 !bg-black/30"></div>
+          </div>
+        </div>
+
+        <!-- Right Column: Routines & Mobility -->
+        <div class="lg:col-span-5 flex flex-col gap-5">
+          <div class="glass-card p-5">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <div class="text-[11px] uppercase tracking-widest text-amber-300/80">Daily Ritual</div>
+                <h3 class="display-font text-base text-white">Morning Routine</h3>
+              </div>
+              <button onclick="toggleMasterGroup('morningRoutine')" class="glass-pill px-3 py-1 text-[11px] text-amber-200 hover:bg-white/10">Toggle All</button>
+            </div>
+            <div id="morning-routine-list" class="space-y-2"></div>
+          </div>
+
+          <div class="glass-card p-5">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <div class="text-[11px] uppercase tracking-widest text-amber-300/80">Mobility</div>
+                <h3 class="display-font text-base text-white">Morning Stretch</h3>
+              </div>
+              <button onclick="toggleMasterGroup('morningStretch')" class="glass-pill px-3 py-1 text-[11px] text-amber-200 hover:bg-white/10">Toggle All</button>
+            </div>
+            <div id="morning-stretch-list" class="space-y-2"></div>
+          </div>
+
+          <div class="glass-card p-5">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <div class="text-[11px] uppercase tracking-widest text-amber-300/80">Recovery</div>
+                <h3 class="display-font text-base text-white">Night Stretch</h3>
+              </div>
+              <button onclick="toggleMasterGroup('nightStretch')" class="glass-pill px-3 py-1 text-[11px] text-amber-200 hover:bg-white/10">Toggle All</button>
+            </div>
+            <div id="night-stretch-list" class="space-y-2"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         TAB 3: NUTRITION
+         ================================================================ -->
+    <section id="tab-nutrition" class="tab-panel">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+        <!-- Left Column: Hydration Intake -->
+        <div class="lg:col-span-5 flex flex-col">
+          <!-- Water Intake Card -->
+          <div class="glass-card p-5 flex-1">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <div class="text-[11px] uppercase tracking-widest text-amber-300/80">Hydration Target</div>
+                <h2 class="display-font text-lg text-white">Water Intake (120 oz)</h2>
+              </div>
+              <span class="text-sm font-semibold text-amber-300 tabular-nums" id="water-readout">0 / 120 oz</span>
+            </div>
+            <!-- Neon Orange Water Progress Bar -->
+            <div class="mb-4">
+              <div class="flex justify-between text-[11px] text-stone-400 mb-1">
+                <span>Daily Progress</span>
+                <span id="water-pct-label" class="tabular-nums text-amber-200">0%</span>
+              </div>
+              <div class="progress-track !h-2.5">
+                <div class="progress-fill" id="water-progress-bar" style="width:0%"></div>
+              </div>
+            </div>
+            <!-- Custom Oz Input -->
+            <div class="flex gap-2 mb-4">
+              <input type="number" id="custom-water-input" class="field-input tabular-nums" placeholder="Custom oz (e.g., 16, 24)" min="1" max="200" onkeydown="if(event.key==='Enter') addCustomWater()" />
+              <button onclick="addCustomWater()" class="btn-amber px-4 py-2 text-xs whitespace-nowrap">+ Add oz</button>
+            </div>
+            <p class="text-xs text-stone-400 mb-3">Quick-tap glasses (10 oz each). Click any filled glass to undo.</p>
+            <div id="water-grid" class="grid grid-cols-6 gap-2.5"></div>
+          </div>
+        </div>
+
+        <!-- Right Column: Morning Creatine + Fuel Analyzer -->
+        <div class="lg:col-span-7 flex flex-col gap-5">
+          <!-- Morning Creatine Card -->
+          <div class="glass-card p-5">
+            <div class="ledger-row" onclick="toggleSimpleFlag('creatine')">
+              <div>
+                <div class="text-[11px] uppercase tracking-widest text-amber-300/80">Daily Supplement</div>
+                <div class="text-sm font-medium text-white">Morning Creatine (5g)</div>
+              </div>
+              <div id="creatine-check-icon"></div>
+            </div>
+          </div>
+
+          <!-- Food Analyzer & Meal Entry Card -->
+          <div class="glass-card p-5 flex-1">
+            <div class="text-[11px] uppercase tracking-widest text-amber-300/80">Fuel Analyzer</div>
+            <h2 class="display-font text-xl font-medium text-white mb-1">Food &amp; Macro Log</h2>
+            <p class="text-xs text-stone-400 mb-4">Type natural language like <span class="text-stone-200">"100g ground beef"</span> or <span class="text-stone-200">"1 oikos vanilla yogurt"</span> for accurate estimates and portion tips.</p>
+
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input type="text" id="food-input" class="field-input" placeholder="e.g., 100g ground beef, 1 oikos vanilla yogurt" onkeydown="if(event.key==='Enter') estimateFood()" />
+              <button onclick="estimateFood()" class="btn-amber px-5 py-2 text-xs whitespace-nowrap">Estimate &amp; Preview</button>
+            </div>
+
+            <!-- Editable Estimate Preview Box -->
+            <div id="food-estimate-box" class="hidden mt-4 p-4 rounded-xl bg-black/40 border border-amber-400/30 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="text-xs uppercase tracking-wider text-amber-300 font-medium">Review &amp; Edit Macros</div>
+                <div class="flex items-center gap-2">
+                  <button onclick="logEstimatedFood()" class="btn-primary-white text-xs px-3 py-1.5">Log Today</button>
+                  <button onclick="saveEstimatedAsPreset()" class="glass-pill text-xs px-3 py-1.5 text-amber-200 hover:bg-white/10">Save Preset</button>
+                  <button onclick="closeFoodEstimate()" class="text-stone-400 hover:text-white px-1.5 text-lg leading-none" title="Dismiss preview">&times;</button>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                <div class="sm:col-span-5">
+                  <label class="text-[10px] uppercase tracking-wider text-stone-400 block mb-1">Meal / Preset Name</label>
+                  <input type="text" id="est-name-input" class="field-input !py-1.5 text-xs" placeholder="e.g., 200g Cooked Rice" />
+                </div>
+                <div class="sm:col-span-3">
+                  <label class="text-[10px] uppercase tracking-wider text-stone-400 block mb-1">Category</label>
+                  <select id="est-cat-input" class="field-input !py-1.5 text-xs">
+                    <option value="Protein">Protein</option>
+                    <option value="Carbs">Carbs</option>
+                    <option value="Veggies">Veggies</option>
+                    <option value="Breakfast">Breakfast</option>
+                    <option value="Lunch">Lunch</option>
+                    <option value="Dinner">Dinner</option>
+                    <option value="Snacks">Snacks</option>
+                  </select>
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="text-[10px] uppercase tracking-wider text-stone-400 block mb-1">Calories</label>
+                  <input type="number" id="est-cal-input" class="field-input !py-1.5 text-xs tabular-nums" min="0" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="text-[10px] uppercase tracking-wider text-stone-400 block mb-1">Protein (g)</label>
+                  <input type="number" id="est-prot-input" class="field-input !py-1.5 text-xs tabular-nums" min="0" step="0.1" />
+                </div>
+              </div>
+              <div class="text-xs text-amber-200/80" id="est-portion-tip"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full-Width Bottom Section: Logged Today & Saved Meal Presets -->
+      <div class="mt-6 flex flex-col gap-5">
+        <!-- Logged Today Food Tracker Card (Full Width) -->
+        <div class="glass-card p-5">
+          <div class="flex justify-between items-baseline mb-3">
+            <span class="text-[11px] uppercase tracking-widest text-amber-300/80">Logged Today</span>
+            <span class="text-xs font-medium text-white tabular-nums" id="nutrition-totals-text">0 / 3000 kcal • 0 / 160g protein</span>
+          </div>
+          <div class="grid grid-cols-2 gap-4 mb-4">
+            <div>
+              <div class="flex justify-between text-[11px] text-stone-400 mb-1"><span>Calories</span><span id="cal-pct">0%</span></div>
+              <div class="progress-track"><div class="progress-fill" id="cal-bar" style="width:0%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-[11px] text-stone-400 mb-1"><span>Protein</span><span id="prot-pct">0%</span></div>
+              <div class="progress-track"><div class="progress-fill" id="prot-bar" style="width:0%"></div></div>
+            </div>
+          </div>
+          <div id="daily-food-list" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+        </div>
+
+        <!-- Saved Preset Meals (Full Width, Centered Label + Categories) -->
+        <div class="glass-card p-5">
+          <div class="text-center mb-3">
+            <div class="text-[11px] uppercase tracking-widest text-amber-300/80">One-Tap Go-To Meals</div>
+            <h3 class="display-font text-base text-white mt-0.5">Saved Meal Presets</h3>
+            <p class="text-[11px] text-stone-400 mt-1">Adjust the multiplier (e.g., <span class="text-amber-200">0.75</span> for 150g of a 200g preset, or <span class="text-amber-200">6</span> for 6 muffins) before tapping + Log.</p>
+          </div>
+          <div id="preset-category-filters" class="flex flex-wrap justify-center gap-1.5 mb-4"></div>
+          <div id="saved-meals-list" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         TAB 4: PIANO
+         ================================================================ -->
+    <section id="tab-piano" class="tab-panel">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <div class="lg:col-span-6 glass-card p-5 flex flex-col justify-between">
+          <div>
+            <div class="text-[11px] uppercase tracking-widest text-amber-300/80">Practice Ledger</div>
+            <h2 class="display-font text-xl font-medium text-white mb-4">Piano Session Checklist</h2>
+
+            <div class="mb-4">
+              <label class="text-[11px] uppercase tracking-wider text-stone-400 block mb-1">Current Main Piece</label>
+              <input type="text" id="piano-main-piece-input" class="field-input" onchange="updateMainPiece(this.value)" />
+            </div>
+
+            <div id="piano-checklist" class="space-y-2"></div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-white/10 text-center">
+            <div class="text-xs text-stone-300 mb-3">Session Quality Rating <span class="text-stone-500 block sm:inline">(click active rating to clear)</span></div>
+            <div class="flex justify-center gap-2" id="piano-rating-btns"></div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 glass-card p-5 flex flex-col justify-between gap-5">
+          <div>
+            <div class="text-[11px] uppercase tracking-widest text-amber-300/80">14-Day Output</div>
+            <h2 class="display-font text-xl font-medium text-white mb-4">Practice Consistency</h2>
+            <div id="piano-chart-container" class="glass-card p-4 !bg-black/30"></div>
+          </div>
+
+          <div class="pt-4 border-t border-white/10 space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="text-[11px] uppercase tracking-widest text-amber-300/80">Session Notes</div>
+                <h3 class="display-font text-sm font-medium text-white">Tempo, Measures &amp; Focus</h3>
+              </div>
+              <span class="text-[11px] text-stone-400 tabular-nums" id="piano-sessions-count">0 days practiced</span>
+            </div>
+            <textarea id="piano-notes-input" rows="3" class="field-input resize-none text-xs" placeholder="Jot down tricky measures, metronome BPM, or what to focus on next session..." onchange="updatePianoNotes(this.value)"></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         TAB 5: LEARNING HUB (Psychology & Finance)
+         ================================================================ -->
+    <section id="tab-learning" class="tab-panel">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-6 glass-card p-5">
+          <div class="text-[11px] uppercase tracking-widest text-amber-300/80">Structured Curriculum</div>
+          <h2 class="display-font text-xl font-medium text-white mb-4">Psychology &amp; Finance</h2>
+
+          <div class="mb-5">
+            <div class="text-xs font-semibold uppercase tracking-wider text-amber-200 mb-2">Psychology Roadmap</div>
+            <div id="roadmap-psychology" class="space-y-2"></div>
+          </div>
+
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-amber-200 mb-2">Finance Roadmap</div>
+            <div id="roadmap-finance" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 glass-card p-5 flex flex-col">
+          <div class="text-[11px] uppercase tracking-widest text-amber-300/80">Knowledge Log</div>
+          <h2 class="display-font text-xl font-medium text-white mb-3">Learning Notebook</h2>
+          <div class="flex gap-2 mb-4">
+            <select id="note-topic" class="field-input !w-36">
+              <option value="Psychology">Psychology</option>
+              <option value="Finance">Finance</option>
+            </select>
+            <input type="text" id="note-input" class="field-input" placeholder="What did you learn today?" />
+            <button onclick="addLearningNote()" class="btn-amber px-4 text-xs whitespace-nowrap">Save</button>
+          </div>
+          <div id="learning-notes-list" class="space-y-2 flex-1"></div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Toast Message -->
+  <div id="toast" class="fixed bottom-20 sm:bottom-5 right-5 glass-card px-4 py-2.5 text-xs text-white border-amber-400/40 opacity-0 pointer-events-none transition-opacity duration-200 z-50"></div>
+
+  <!-- Interactive Chart Hover Tooltip -->
+  <div id="chart-tooltip" class="fixed pointer-events-none opacity-0 transition-opacity duration-100 z-[100] px-2.5 py-1.5 rounded-lg bg-[#1A1512]/95 border border-amber-400/50 text-[11px] text-white shadow-xl backdrop-blur-md whitespace-nowrap"></div>
+
+  <!-- Floating Bottom Pill Navigation Dock (Mobile Only) -->
+  <nav class="mobile-bottom-dock" aria-label="Mobile navigation">
+    <button class="dock-btn active" data-tab="overview" onclick="switchTab('overview')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+      <span>Home</span>
+    </button>
+    <button class="dock-btn" data-tab="calendar" onclick="switchTab('calendar')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+      <span>Cal</span>
+    </button>
+    <button class="dock-btn" data-tab="training" onclick="switchTab('training')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg>
+      <span>Gym</span>
+    </button>
+    <button class="dock-btn" data-tab="nutrition" onclick="switchTab('nutrition')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+      <span>Fuel</span>
+    </button>
+    <button class="dock-btn" data-tab="piano" onclick="switchTab('piano')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v10M15 4v10"/></svg>
+      <span>Piano</span>
+    </button>
+    <button class="dock-btn" data-tab="learning" onclick="switchTab('learning')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      <span>Learn</span>
+    </button>
+  </nav>
+
+  <script>
+    const STORAGE_KEY = 'life_tracker_2027_amber_v1';
+
+    function getLocalTodayKey() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    const DEFAULT_DATE = getLocalTodayKey();
+
+    const WORKOUT_SPLITS = {
+      Push: [
+        { id: 'push_1', name: 'Barbell Bench Press', target: '4x8', unit: 'lbs' },
+        { id: 'push_2', name: 'Incline Dumbbell Press', target: '3x10', unit: 'lbs' },
+        { id: 'push_3', name: 'Overhead Shoulder Press', target: '3x8', unit: 'lbs' },
+        { id: 'push_4', name: 'Dumbbell Lateral Raises', target: '3x12', unit: 'lbs' },
+        { id: 'push_5', name: 'Tricep Rope Pushdowns', target: '3x12', unit: 'lbs' },
+        { id: 'push_6', name: 'Overhead Tricep Extension', target: '3x12', unit: 'lbs' }
+      ],
+      Pull: [
+        { id: 'pull_1', name: 'Pull-Ups / Lat Pulldown', target: '4x8', unit: 'lbs' },
+        { id: 'pull_2', name: 'Barbell Bent-Over Row', target: '4x8', unit: 'lbs' },
+        { id: 'pull_3', name: 'Seated Cable Row', target: '3x10', unit: 'lbs' },
+        { id: 'pull_4', name: 'Face Pulls', target: '3x15', unit: 'lbs' },
+        { id: 'pull_5', name: 'Incline Dumbbell Curls', target: '3x10', unit: 'lbs' },
+        { id: 'pull_6', name: 'Hammer Curls', target: '3x12', unit: 'lbs' }
+      ],
+      Legs: [
+        { id: 'leg_1', name: 'Barbell Back Squat', target: '4x8', unit: 'lbs' },
+        { id: 'leg_2', name: 'Romanian Deadlift', target: '3x8', unit: 'lbs' },
+        { id: 'leg_3', name: 'Bulgarian Split Squats', target: '3x8 / leg', unit: 'lbs' },
+        { id: 'leg_4', name: 'Leg Press', target: '3x10', unit: 'lbs' },
+        { id: 'leg_5', name: 'Lying Hamstring Curl', target: '3x10', unit: 'lbs' },
+        { id: 'leg_6', name: 'Standing Calf Raises', target: '4x12', unit: 'lbs' }
+      ],
+      Cardio: [
+        { id: 'car_1', name: 'Rowing Ergometer (Machine)', target: '15–20 min', unit: 'm / min' },
+        { id: 'car_2', name: 'Peloton / Stationary Bike', target: '25–30 min', unit: 'mi / min' },
+        { id: 'car_3', name: 'Outdoor / Track Run', target: '20–30 min', unit: 'mi / pace' },
+        { id: 'car_4', name: 'Zone 2 Endurance Ride', target: '30–40 min', unit: 'min' },
+        { id: 'car_5', name: 'Jump Rope Intervals', target: '10 rounds', unit: 'min' },
+        { id: 'car_6', name: 'Sprint Repeats', target: '6x100m', unit: 'sec' }
+      ]
+    };
+
+    const VACATION_EXERCISES = [
+      { id: 'vac_1', name: 'Push-Ups', target: '4x20', unit: 'reps' },
+      { id: 'vac_2', name: 'Tricep Push-Ups', target: '3x15', unit: 'reps' },
+      { id: 'vac_3', name: 'Wall Handstands', target: '3x45s', unit: 'sec' },
+      { id: 'vac_4', name: 'Planks', target: '3x60s', unit: 'sec' },
+      { id: 'vac_5', name: 'Sit-Ups', target: '3x25', unit: 'reps' },
+      { id: 'vac_6', name: 'Bodyweight Air Squats', target: '3x25', unit: 'reps' }
+    ];
+
+    const MORNING_ROUTINE_ITEMS = [
+      { id: 'mr_bed', name: 'Make Bed' },
+      { id: 'mr_journal', name: 'Morning Journaling' },
+      { id: 'mr_shower', name: 'Cold Shower' }
+    ];
+
+    const MORNING_STRETCH_ITEMS = [
+      { id: 'ms_flow', name: 'Inchworm to Cobra & Child’s Pose Flow' },
+      { id: 'ms_9090_lift', name: '90/90 Internal Rotation Leg Lifts' },
+      { id: 'ms_9090_glute', name: '90/90 Glute Stretch (Head to Knee)' },
+      { id: 'ms_frog', name: 'Frog Pose Hip Rocks' }
+    ];
+
+    const NIGHT_STRETCH_ITEMS = [
+      { id: 'ns_flow', name: 'Inchworm to Cobra & Child’s Pose Flow' },
+      { id: 'ns_hips', name: 'Hip Mobility Flow' },
+      { id: 'ns_hamstring', name: 'Hamstring & Glute Stretch' },
+      { id: 'ns_wall', name: 'Legs Up on the Wall' },
+      { id: 'ns_bridge', name: 'Elevated Hamstring Pelvic Tilt Bridge' }
+    ];
+
+    const PIANO_ITEMS = [
+      { id: 'p_scales', name: 'Scales & Technique Drills' },
+      { id: 'p_main', name: 'Main Piece Practice' },
+      { id: 'p_sight', name: 'Sight Reading' },
+      { id: 'p_video', name: 'Watch Piano Lesson / Tutorial' }
+    ];
+
+    const PSYCH_ROADMAP = [
+      { id: 'psy_1', title: 'Cognitive Biases & Heuristics', desc: 'How mental shortcuts shape daily decisions.' },
+      { id: 'psy_2', title: 'Habit Loops & Dopamine', desc: 'Cue, craving, response, and reward mechanics.' },
+      { id: 'psy_3', title: 'Social Influence & Persuasion', desc: 'Reciprocity, social proof, and authority.' },
+      { id: 'psy_4', title: 'Emotional Regulation & Focus', desc: 'Managing stress and deep attention spans.' }
+    ];
+
+    const FIN_ROADMAP = [
+      { id: 'fin_1', title: 'Cash Flow & Budgeting Basics', desc: 'Tracking income, savings rate, and fixed costs.' },
+      { id: 'fin_2', title: 'Compound Interest & Index Funds', desc: 'Time in the market and low-cost ETFs.' },
+      { id: 'fin_3', title: 'Assets vs. Liabilities', desc: 'Building net worth instead of lifestyle inflation.' },
+      { id: 'fin_4', title: 'Risk, Taxes & Diversification', desc: 'Balancing growth with downside protection.' }
+    ];
+
+    const FOOD_DB = [
+      // Branded / Popular Staples (per serving unless noted as 100g)
+      { keys: ['oikos vanilla', 'oikos triple zero', 'oikos pro', 'oikos'], kcal: 90, protein: 15.0, perServing: true, tip: '1 cup Oikos Triple Zero Vanilla (150g) ≈ 90 kcal, 15g protein.' },
+      { keys: ['built puff', 'built bar', 'built'], kcal: 140, protein: 17.0, perServing: true, tip: '1 Built Puff Bar (40g) ≈ 140 kcal, 17g protein.' },
+      { keys: ['fairlife core power elite', 'core power elite'], kcal: 230, protein: 42.0, perServing: true, tip: '1 bottle Fairlife Core Power Elite ≈ 230 kcal, 42g protein.' },
+      { keys: ['fairlife core power', 'core power'], kcal: 170, protein: 26.0, perServing: true, tip: '1 bottle Fairlife Core Power ≈ 170 kcal, 26g protein.' },
+      { keys: ['fairlife'], kcal: 150, protein: 26.0, perServing: true, tip: '1 bottle Fairlife Nutrition Plan ≈ 150 kcal, 26g protein.' },
+      { keys: ['premier protein'], kcal: 160, protein: 30.0, perServing: true, tip: '1 bottle Premier Protein ≈ 160 kcal, 30g protein.' },
+      { keys: ['barebells', 'barebell'], kcal: 200, protein: 20.0, perServing: true, tip: '1 Barebells Protein Bar ≈ 200 kcal, 20g protein.' },
+      { keys: ['clif bar', 'clif'], kcal: 250, protein: 10.0, perServing: true, tip: '1 Clif Bar ≈ 250 kcal, 10g protein.' },
+      { keys: ['kind bar', 'kind'], kcal: 200, protein: 6.0, perServing: true, tip: '1 KIND Bar ≈ 200 kcal, 6g protein.' },
+      { keys: ['quest bar', 'quest'], kcal: 190, protein: 21.0, perServing: true, tip: '1 Quest Bar ≈ 190 kcal, 21g protein.' },
+      { keys: ['rxbar', 'rx bar'], kcal: 210, protein: 12.0, perServing: true, tip: '1 RXBAR ≈ 210 kcal, 12g protein.' },
+      { keys: ['dave\'s killer bread', 'daves killer bread'], kcal: 110, protein: 5.0, perServing: true, tip: '1 slice Dave\'s Killer Bread ≈ 110 kcal, 5g protein.' },
+      { keys: ['chobani flip'], kcal: 160, protein: 11.0, perServing: true, tip: '1 Chobani Flip cup ≈ 160 kcal, 11g protein.' },
+      { keys: ['chobani'], kcal: 140, protein: 14.0, perServing: true, tip: '1 Chobani Greek Yogurt cup ≈ 140 kcal, 14g protein.' },
+      { keys: ['fage'], kcal: 90, protein: 18.0, perServing: true, tip: '1 serving Fage Total 0% (170g) ≈ 90 kcal, 18g protein.' },
+      { keys: ['chipotle bowl', 'chipotle'], kcal: 700, protein: 45.0, perServing: true, tip: '1 typical Chipotle chicken bowl ≈ 700 kcal, 45g protein.' },
+      { keys: ['whole grain toast', 'toast', 'whole wheat bread', 'bread', 'slice'], kcal: 80, protein: 4.0, perServing: true, tip: '1 slice whole grain toast ≈ 80 kcal, 4g protein.' },
+      { keys: ['protein shake', 'whey', 'protein powder', 'scoop', 'optimum nutrition'], kcal: 120, protein: 24.0, perServing: true, tip: '1 scoop whey protein ≈ 120 kcal, 24g protein.' },
+      { keys: ['creatine'], kcal: 0, protein: 0.0, perServing: true, tip: '1 scoop creatine ≈ 0 kcal, 0g protein.' },
+      { keys: ['bagel'], kcal: 270, protein: 10.0, perServing: true, tip: '1 plain bagel ≈ 270 kcal, 10g protein.' },
+      { keys: ['english muffin'], kcal: 130, protein: 5.0, perServing: true, tip: '1 English muffin ≈ 130 kcal, 5g protein.' },
+      { keys: ['pancake', 'pancakes'], kcal: 175, protein: 4.5, perServing: true, tip: '1 medium pancake ≈ 175 kcal, 4.5g protein.' },
+      { keys: ['waffle', 'waffles'], kcal: 210, protein: 5.0, perServing: true, tip: '1 medium waffle ≈ 210 kcal, 5g protein.' },
+      { keys: ['tortilla', 'wrap'], kcal: 140, protein: 4.0, perServing: true, tip: '1 medium tortilla ≈ 140 kcal, 4g protein.' },
+      { keys: ['string cheese', 'cheese stick'], kcal: 80, protein: 7.0, perServing: true, tip: '1 string cheese ≈ 80 kcal, 7g protein.' },
+      { keys: ['hard boiled egg', 'boiled egg', 'egg', 'eggs'], kcal: 72, protein: 6.3, perServing: true, tip: '1 large egg ≈ 72 kcal, 6.3g protein.' },
+      { keys: ['egg white', 'egg whites'], kcal: 17, protein: 3.6, perServing: true, tip: '1 large egg white ≈ 17 kcal, 3.6g protein.' },
+      { keys: ['banana muffin', 'blueberry muffin', 'chocolate chip muffin', 'muffin', 'muffins'], kcal: 360, protein: 5.0, perServing: true, tip: '1 medium bakery muffin ≈ 360 kcal, 5g protein.' },
+      { keys: ['banana', 'bananas'], kcal: 105, protein: 1.3, perServing: true, tip: '1 medium banana ≈ 105 kcal, 1.3g protein.' },
+      { keys: ['apple', 'apples'], kcal: 95, protein: 0.5, perServing: true, tip: '1 medium apple ≈ 95 kcal, 0.5g protein.' },
+      { keys: ['orange', 'oranges'], kcal: 62, protein: 1.2, perServing: true, tip: '1 medium orange ≈ 62 kcal, 1.2g protein.' },
+      { keys: ['blueberries', 'strawberries', 'raspberries', 'berries'], kcal: 57, protein: 0.7, tip: '100g berries ≈ 57 kcal, 0.7g protein.' },
+      { keys: ['peanut butter', 'pb'], kcal: 94, protein: 4.0, perServing: true, tip: '1 tbsp peanut butter ≈ 94 kcal, 4g protein.' },
+      { keys: ['almond butter'], kcal: 98, protein: 3.4, perServing: true, tip: '1 tbsp almond butter ≈ 98 kcal, 3.4g protein.' },
+      { keys: ['cream cheese'], kcal: 51, protein: 0.9, perServing: true, tip: '1 tbsp cream cheese ≈ 51 kcal, 0.9g protein.' },
+      { keys: ['honey'], kcal: 64, protein: 0.1, perServing: true, tip: '1 tbsp honey ≈ 64 kcal, 0.1g protein.' },
+      { keys: ['maple syrup', 'syrup'], kcal: 52, protein: 0.0, perServing: true, tip: '1 tbsp maple syrup ≈ 52 kcal, 0g protein.' },
+      { keys: ['olive oil', 'oil'], kcal: 119, protein: 0.0, perServing: true, tip: '1 tbsp olive oil ≈ 119 kcal, 0g protein.' },
+      { keys: ['butter'], kcal: 102, protein: 0.1, perServing: true, tip: '1 tbsp butter ≈ 102 kcal, 0.1g protein.' },
+      { keys: ['avocado'], kcal: 120, protein: 1.5, perServing: true, tip: 'Half medium avocado ≈ 120 kcal, 1.5g protein.' },
+      { keys: ['rice cake', 'rice cakes'], kcal: 35, protein: 0.7, perServing: true, tip: '1 plain rice cake ≈ 35 kcal, 0.7g protein.' },
+      { keys: ['almonds', 'walnuts', 'cashews', 'nuts'], kcal: 165, protein: 6.0, perServing: true, tip: '1 oz (~28g) mixed nuts ≈ 165 kcal, 6g protein.' },
+      { keys: ['granola'], kcal: 120, protein: 3.0, perServing: true, tip: '1/4 cup (~30g) granola ≈ 120 kcal, 3g protein.' },
+      { keys: ['bacon'], kcal: 43, protein: 3.0, perServing: true, tip: '1 slice cooked bacon ≈ 43 kcal, 3g protein.' },
+      { keys: ['sausage'], kcal: 170, protein: 9.0, perServing: true, tip: '1 sausage link/patty ≈ 170 kcal, 9g protein.' },
+      { keys: ['burger', 'hamburger', 'cheeseburger'], kcal: 500, protein: 28.0, perServing: true, tip: '1 typical burger ≈ 500 kcal, 28g protein.' },
+      { keys: ['pizza'], kcal: 285, protein: 12.0, perServing: true, tip: '1 slice cheese/pepperoni pizza ≈ 285 kcal, 12g protein.' },
+      // Everyday foods (per 100g)
+      { keys: ['ground beef 93/7', '93/7 beef'], kcal: 176, protein: 26.0, tip: '100g cooked 93/7 ground beef ≈ 176 kcal, 26g protein.' },
+      { keys: ['ground beef 90/10', '90/10 beef'], kcal: 200, protein: 26.0, tip: '100g cooked 90/10 ground beef ≈ 200 kcal, 26g protein.' },
+      { keys: ['ground beef', 'beef'], kcal: 254, protein: 26.0, tip: '100g cooked ground beef ≈ 254 kcal, 26g protein.' },
+      { keys: ['chicken breast', 'grilled chicken', 'chicken'], kcal: 165, protein: 31.0, tip: '100g cooked chicken breast ≈ 165 kcal, 31g protein.' },
+      { keys: ['chicken thigh', 'chicken thighs'], kcal: 209, protein: 26.0, tip: '100g cooked chicken thigh ≈ 209 kcal, 26g protein.' },
+      { keys: ['broccoli'], kcal: 34, protein: 2.8, tip: '100g broccoli ≈ 34 kcal, 2.8g protein.' },
+      { keys: ['salad', 'lettuce', 'greens', 'spinach'], kcal: 20, protein: 1.4, tip: '100g salad greens ≈ 20 kcal, 1.4g protein.' },
+      { keys: ['jasmine rice', 'white rice', 'brown rice', 'rice'], kcal: 130, protein: 2.7, tip: '100g cooked rice ≈ 130 kcal, 2.7g protein.' },
+      { keys: ['quinoa'], kcal: 120, protein: 4.4, tip: '100g cooked quinoa ≈ 120 kcal, 4.4g protein.' },
+      { keys: ['pasta', 'spaghetti', 'noodles'], kcal: 158, protein: 5.8, tip: '100g cooked pasta ≈ 158 kcal, 5.8g protein.' },
+      { keys: ['steak', 'sirloin', 'ribeye', 'flank steak'], kcal: 206, protein: 27.0, tip: '100g cooked steak ≈ 206 kcal, 27g protein.' },
+      { keys: ['ground turkey', 'turkey breast', 'turkey'], kcal: 170, protein: 22.0, tip: '100g ground turkey ≈ 170 kcal, 22g protein.' },
+      { keys: ['pork chop', 'pork'], kcal: 231, protein: 25.0, tip: '100g cooked pork ≈ 231 kcal, 25g protein.' },
+      { keys: ['shrimp'], kcal: 99, protein: 24.0, tip: '100g cooked shrimp ≈ 99 kcal, 24g protein.' },
+      { keys: ['tilapia', 'cod', 'white fish'], kcal: 128, protein: 26.0, tip: '100g cooked white fish ≈ 128 kcal, 26g protein.' },
+      { keys: ['tuna'], kcal: 132, protein: 28.0, tip: '100g drained tuna ≈ 132 kcal, 28g protein.' },
+      { keys: ['oats', 'oatmeal'], kcal: 389, protein: 16.9, tip: '100g dry oats ≈ 389 kcal, 16.9g protein (50g dry ≈ 1/2 cup).' },
+      { keys: ['greek yogurt', 'yogurt'], kcal: 73, protein: 10.0, tip: '100g plain Greek yogurt ≈ 73 kcal, 10g protein.' },
+      { keys: ['cottage cheese'], kcal: 98, protein: 11.1, tip: '100g cottage cheese ≈ 98 kcal, 11g protein.' },
+      { keys: ['cheese', 'cheddar', 'mozzarella', 'parmesan'], kcal: 402, protein: 25.0, tip: '100g cheese ≈ 402 kcal, 25g protein.' },
+      { keys: ['milk', 'whole milk'], kcal: 61, protein: 3.2, tip: '100g milk ≈ 61 kcal, 3.2g protein (1 cup ≈ 240g).' },
+      { keys: ['almond milk'], kcal: 15, protein: 0.6, tip: '100g almond milk ≈ 15 kcal, 0.6g protein.' },
+      { keys: ['salmon'], kcal: 208, protein: 20.4, tip: '100g salmon ≈ 208 kcal, 20.4g protein.' },
+      { keys: ['sweet potato', 'potato', 'potatoes'], kcal: 86, protein: 1.8, tip: '100g cooked potato ≈ 86 kcal, 1.8g protein.' },
+      { keys: ['french fries', 'fries'], kcal: 312, protein: 3.4, tip: '100g french fries ≈ 312 kcal, 3.4g protein.' }
+    ];
+
+    const WORD_NUMBERS = {
+      a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, five: 5,
+      six: 6, seven: 7, eight: 8, nine: 9, ten: 10, half: 0.5
+    };
+
+    let lastEstimate = null;
+    let toastTimer = null;
+    let activePresetCategory = 'All';
+    const PRESET_CATEGORIES = ['All', 'Protein', 'Carbs', 'Veggies', 'Breakfast', 'Lunch', 'Dinner', 'Snacks'];
+
+    let state = {
+      selectedDate: DEFAULT_DATE,
+      trainingMode: 'gym',
+      activeSplit: 'Push',
+      progressionExerciseId: 'push_1',
+      pianoMainPiece: 'Prelude in C Major (J.S. Bach)',
+      goals: {
+        workoutWeekly: 6,
+        pianoWeekly: 6,
+        learningWeekly: 4,
+        proteinDaily: 160,
+        caloriesDaily: 3000
+      },
+      customExercises: { Push: [], Pull: [], Legs: [], Cardio: [] },
+      exerciseTargets: {},
+      savedMeals: [],
+      completedModules: {},
+      learningNotes: [],
+      days: {}
+    };
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      el.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0');
+      }, 2200);
+    }
+
+    function showChartTooltip(e, text) {
+      const tip = document.getElementById('chart-tooltip');
+      if (!tip) return;
+      tip.textContent = text;
+      tip.style.left = (e.clientX + 12) + 'px';
+      tip.style.top = (e.clientY - 34) + 'px';
+      tip.classList.remove('opacity-0');
+      tip.classList.add('opacity-100');
+    }
+
+    function hideChartTooltip() {
+      const tip = document.getElementById('chart-tooltip');
+      if (!tip) return;
+      tip.classList.remove('opacity-100');
+      tip.classList.add('opacity-0');
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...state, ...parsed };
+          if (!state.selectedDate) state.selectedDate = getLocalTodayKey();
+        }
+      } catch (e) {}
+      // Request persistent storage so mobile browsers don't evict saved data
+      if (navigator.storage && navigator.storage.persist) {
+        navigator.storage.persist().catch(() => {});
+      }
+    }
+
+    function saveState(msg) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const syncEl = document.getElementById('sync-status-text');
+        if (syncEl) syncEl.textContent = 'Saved • ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        if (msg) showToast(msg);
+      } catch (e) {}
+    }
+
+    // Extra safety flush when locking phone, switching apps, or closing tab
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') saveState();
+    });
+    window.addEventListener('pagehide', () => saveState());
+    window.addEventListener('beforeunload', () => saveState());
+
+    function getDay(dateStr) {
+      if (!state.days[dateStr]) {
+        state.days[dateStr] = {
+          exercises: {},
+          morningRoutine: {},
+          morningStretch: {},
+          nightStretch: {},
+          creatine: false,
+          water: 0,
+          sleepHours: '',
+          foodLogs: [],
+          pianoItems: {},
+          pianoRating: 0,
+          pianoNotes: '',
+          learningDone: false,
+          events: []
+        };
+      }
+      if (!state.days[dateStr].events) state.days[dateStr].events = [];
+      return state.days[dateStr];
+    }
+
+    function updateSleepHours(val) {
+      const d = getDay(state.selectedDate);
+      const parsed = parseFloat(val);
+      d.sleepHours = (!isNaN(parsed) && parsed >= 0) ? Math.min(24, Math.round(parsed * 10) / 10) : '';
+      renderOverview();
+      saveState(d.sleepHours !== '' ? `Logged ${d.sleepHours}h sleep` : 'Sleep cleared');
+    }
+
+    function computeDailyHabitCompletion(dayObj) {
+      if (!dayObj) return { done: 0, total: 6, pct: 0 };
+      const checks = [
+        isWorkoutDone(dayObj),
+        MORNING_ROUTINE_ITEMS.every(i => Boolean(dayObj.morningRoutine?.[i.id])),
+        MORNING_STRETCH_ITEMS.every(i => Boolean(dayObj.morningStretch?.[i.id])),
+        Boolean(dayObj.creatine),
+        isPianoDone(dayObj),
+        isLearningDone(dayObj)
+      ];
+      const done = checks.filter(Boolean).length;
+      return { done, total: checks.length, pct: Math.round((done / checks.length) * 100) };
+    }
+
+    // Build smooth cubic Bezier SVG path through a list of {x, y} coordinates
+    function buildSmoothPath(coords) {
+      if (!coords || coords.length === 0) return '';
+      if (coords.length === 1) return `M ${coords[0].x.toFixed(1)} ${coords[0].y.toFixed(1)}`;
+      let d = `M ${coords[0].x.toFixed(1)} ${coords[0].y.toFixed(1)}`;
+      for (let i = 0; i < coords.length - 1; i++) {
+        const p0 = coords[i === 0 ? i : i - 1];
+        const p1 = coords[i];
+        const p2 = coords[i + 1];
+        const p3 = coords[i + 2 < coords.length ? i + 2 : i + 1];
+        const cp1x = p1.x + (p2.x - p0.x) / 6;
+        const cp1y = p1.y + (p2.y - p0.y) / 6;
+        const cp2x = p2.x - (p3.x - p1.x) / 6;
+        const cp2y = p2.y - (p3.y - p1.y) / 6;
+        d += ` C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+      }
+      return d;
+    }
+
+    function buildSingleLineSvg(points, options = {}) {
+      const w = 380;
+      const h = 96;
+      const padLeft = 28;
+      const padRight = 12;
+      const padTop = 10;
+      const padBottom = 16;
+      const plotW = w - padLeft - padRight;
+      const plotH = h - padTop - padBottom;
+      const strokeColor = options.stroke || '#FF8A2B';
+      const gradId = 'grad_' + Math.random().toString(36).slice(2, 8);
+      const validPoints = points.filter(p => p.v !== null && p.v !== undefined);
+      const refVals = validPoints.length ? validPoints.map(p => p.v) : [0, 1];
+      const minVal = options.minVal !== undefined ? options.minVal : Math.min(...refVals, 0);
+      const maxVal = options.maxVal !== undefined ? options.maxVal : Math.max(...refVals, 1);
+      const span = Math.max(maxVal - minVal, 1);
+      const midVal = Math.round((minVal + maxVal) / 2);
+
+      // Only create plotted coordinates for days that actually have data
+      const coords = points.map((p, i) => {
+        if (p.v === null || p.v === undefined) return null;
+        const x = points.length === 1 ? padLeft + plotW / 2 : padLeft + (i / (points.length - 1)) * plotW;
+        const y = padTop + plotH - ((p.v - minVal) / span) * plotH;
+        return { x, y, v: p.v, label: p.label };
+      }).filter(Boolean);
+
+      const smoothLine = buildSmoothPath(coords);
+      const baseY = (padTop + plotH).toFixed(1);
+      const areaPath = coords.length > 1
+        ? `${smoothLine} L ${coords[coords.length - 1].x.toFixed(1)} ${baseY} L ${coords[0].x.toFixed(1)} ${baseY} Z`
+        : '';
+
+      const topTick = Math.round(maxVal * 10) / 10;
+      const midTick = Math.round(midVal * 10) / 10;
+      const botTick = Math.round(minVal * 10) / 10;
+
+      return `
+        <svg viewBox="0 0 ${w} ${h}" class="w-full h-24 overflow-visible">
+          <defs>
+            <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${strokeColor}" stop-opacity="0.34"/>
+              <stop offset="100%" stop-color="${strokeColor}" stop-opacity="0.01"/>
+            </linearGradient>
+          </defs>
+          <!-- Left Y-Axis & Gridlines -->
+          <line x1="${padLeft}" y1="${padTop}" x2="${padLeft}" y2="${padTop + plotH}" stroke="rgba(255,220,175,0.28)" stroke-width="1.2"/>
+          <line x1="${padLeft}" y1="${padTop + plotH}" x2="${w - padRight}" y2="${padTop + plotH}" stroke="rgba(255,220,175,0.22)" stroke-width="1"/>
+          <line x1="${padLeft}" y1="${(padTop + plotH / 2).toFixed(1)}" x2="${w - padRight}" y2="${(padTop + plotH / 2).toFixed(1)}" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 3" stroke-width="1"/>
+          <line x1="${padLeft}" y1="${padTop}" x2="${w - padRight}" y2="${padTop}" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 3" stroke-width="1"/>
+
+          <!-- Axis Labels -->
+          <text x="${padLeft - 5}" y="${padTop + 3}" text-anchor="end" fill="#C2B8AC" font-size="8.5" class="tabular-nums">${topTick}</text>
+          <text x="${padLeft - 5}" y="${(padTop + plotH / 2 + 3).toFixed(1)}" text-anchor="end" fill="#9A8F82" font-size="8" class="tabular-nums">${midTick}</text>
+          <text x="${padLeft - 5}" y="${padTop + plotH + 3}" text-anchor="end" fill="#C2B8AC" font-size="8.5" class="tabular-nums">${botTick}</text>
+
+          ${areaPath ? `<path d="${areaPath}" fill="url(#${gradId})"/>` : ''}
+          ${smoothLine ? `<path d="${smoothLine}" fill="none" stroke="${strokeColor}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="filter: drop-shadow(0 0 6px rgba(255,138,43,0.45));"/>` : ''}
+          ${coords.map(c => `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="3.4" fill="#FFB066" stroke="#1B1714" stroke-width="1.2" class="cursor-pointer" onmousemove="showChartTooltip(event, '${c.label}: ${c.v}${options.unit || ''}')" onmouseleave="hideChartTooltip()"></circle>`).join('')}
+        </svg>
+        <div class="flex justify-between text-[10px] text-stone-400 mt-1 tabular-nums pl-6">
+          <span>${points[0]?.label || ''}</span>
+          <span class="text-amber-200 font-medium">${options.summaryText || ''}</span>
+          <span>${points[points.length - 1]?.label || ''}</span>
+        </div>
+      `;
+    }
+
+    function renderOverviewLineGraphs(d) {
+      const last14 = [];
+      const dt = new Date(state.selectedDate + 'T12:00:00');
+      for (let i = 13; i >= 0; i--) {
+        const cur = new Date(dt);
+        cur.setDate(dt.getDate() - i);
+        const key = cur.toISOString().split('T')[0];
+        last14.push({ key, label: key.slice(5), day: state.days[key] });
+      }
+
+      // 1. Sleep Hours Line Graph (skip days with no sleep entered)
+      const sleepInp = document.getElementById('sleep-hours-input');
+      if (sleepInp) sleepInp.value = d.sleepHours !== undefined && d.sleepHours !== '' ? d.sleepHours : '';
+      const sleepPts = last14.map(item => {
+        const hasSleep = item.day && item.day.sleepHours !== undefined && item.day.sleepHours !== '';
+        return { label: item.label, v: hasSleep ? Number(item.day.sleepHours) : null };
+      });
+      const loggedSleep = sleepPts.filter(p => p.v !== null && p.v > 0);
+      const avgSleep = loggedSleep.length ? (loggedSleep.reduce((s, p) => s + p.v, 0) / loggedSleep.length).toFixed(1) : '—';
+      const sleepChartEl = document.getElementById('overview-sleep-chart');
+      if (sleepChartEl) {
+        sleepChartEl.innerHTML = buildSingleLineSvg(sleepPts, {
+          stroke: '#FF8A2B',
+          minVal: 0,
+          maxVal: Math.max(10, ...loggedSleep.map(p => p.v)),
+          unit: 'h',
+          summaryText: `Avg: ${avgSleep === '—' ? '—' : avgSleep + 'h'}`
+        });
+      }
+
+      // 2. Protein & Calories Dual-Axis Smooth Line Graph (skip days with no food logged)
+      const protPts = last14.map(item => {
+        const logs = item.day?.foodLogs || [];
+        return {
+          label: item.label,
+          v: logs.length > 0 ? Math.round(logs.reduce((s, f) => s + (Number(f.protein) || 0), 0)) : null
+        };
+      });
+      const calPts = last14.map(item => {
+        const logs = item.day?.foodLogs || [];
+        return {
+          label: item.label,
+          v: logs.length > 0 ? Math.round(logs.reduce((s, f) => s + (Number(f.calories) || 0), 0)) : null
+        };
+      });
+
+      const w = 380, h = 96, padLeft = 30, padRight = 34, padTop = 10, padBottom = 16;
+      const plotW = w - padLeft - padRight;
+      const plotH = h - padTop - padBottom;
+      const validProtVals = protPts.filter(p => p.v !== null).map(p => p.v);
+      const validCalVals = calPts.filter(p => p.v !== null).map(p => p.v);
+      const maxProt = Math.max(state.goals.proteinDaily || 160, ...validProtVals, 20);
+      const maxCal = Math.max(state.goals.caloriesDaily || 3000, ...validCalVals, 500);
+
+      const protCoords = protPts.map((p, i) => {
+        if (p.v === null) return null;
+        const x = protPts.length === 1 ? padLeft + plotW / 2 : padLeft + (i / (protPts.length - 1)) * plotW;
+        const y = padTop + plotH - (p.v / maxProt) * plotH;
+        return { x, y, v: p.v, label: p.label };
+      }).filter(Boolean);
+      const calCoords = calPts.map((p, i) => {
+        if (p.v === null) return null;
+        const x = calPts.length === 1 ? padLeft + plotW / 2 : padLeft + (i / (calPts.length - 1)) * plotW;
+        const norm = Math.min(1, p.v / maxCal);
+        const y = padTop + plotH - norm * plotH;
+        return { x, y, v: p.v, label: p.label };
+      }).filter(Boolean);
+
+      const protTicks = [0, 0.25, 0.5, 0.75, 1].map(f => ({
+        y: (padTop + plotH * (1 - f)).toFixed(1),
+        val: Math.round(maxProt * f)
+      }));
+      const calTicks = [0, 0.25, 0.5, 0.75, 1].map(f => ({
+        y: (padTop + plotH * (1 - f)).toFixed(1),
+        val: Math.round(maxCal * f)
+      }));
+
+      const protPath = buildSmoothPath(protCoords);
+      const calPath = buildSmoothPath(calCoords);
+      const todayProt = protPts[protPts.length - 1]?.v ?? 0;
+      const todayCal = calPts[calPts.length - 1]?.v ?? 0;
+      const nutChartEl = document.getElementById('overview-nutrition-chart');
+      if (nutChartEl) {
+        nutChartEl.innerHTML = `
+          <svg viewBox="0 0 ${w} ${h}" class="w-full h-28 overflow-visible">
+            <defs>
+              <linearGradient id="protGradFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FF8A2B" stop-opacity="0.28"/>
+                <stop offset="100%" stop-color="#FF8A2B" stop-opacity="0.01"/>
+              </linearGradient>
+            </defs>
+            <!-- Left Axis (Protein g) & Right Axis (Calories kcal) -->
+            <line x1="${padLeft}" y1="${padTop}" x2="${padLeft}" y2="${padTop + plotH}" stroke="#FF8A2B" stroke-opacity="0.55" stroke-width="1.2"/>
+            <line x1="${w - padRight}" y1="${padTop}" x2="${w - padRight}" y2="${padTop + plotH}" stroke="#FFB36B" stroke-opacity="0.5" stroke-width="1.2"/>
+            <line x1="${padLeft}" y1="${padTop + plotH}" x2="${w - padRight}" y2="${padTop + plotH}" stroke="rgba(255,220,175,0.22)" stroke-width="1"/>
+            ${[0.25, 0.5, 0.75, 1].map(f => `<line x1="${padLeft}" y1="${(padTop + plotH * (1 - f)).toFixed(1)}" x2="${w - padRight}" y2="${(padTop + plotH * (1 - f)).toFixed(1)}" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 3" stroke-width="1"/>`).join('')}
+
+            <!-- Left Axis Labels (Protein g - 5 ticks) -->
+            ${protTicks.map(t => `<text x="${padLeft - 4}" y="${(parseFloat(t.y) + 2.5).toFixed(1)}" text-anchor="end" fill="#FF9E4F" font-size="7" class="tabular-nums">${t.val}g</text>`).join('')}
+
+            <!-- Right Axis Labels (Calories kcal - 5 ticks) -->
+            ${calTicks.map(t => `<text x="${w - padRight + 4}" y="${(parseFloat(t.y) + 2.5).toFixed(1)}" text-anchor="start" fill="#FFC58A" font-size="7" class="tabular-nums">${t.val}</text>`).join('')}
+
+            ${protCoords.length > 1 ? `<path d="${protPath} L ${protCoords[protCoords.length - 1].x.toFixed(1)} ${(padTop + plotH).toFixed(1)} L ${protCoords[0].x.toFixed(1)} ${(padTop + plotH).toFixed(1)} Z" fill="url(#protGradFill)"/>` : ''}
+            ${calPath ? `<path d="${calPath}" fill="none" stroke="#FFB36B" stroke-width="2" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round"/>` : ''}
+            ${protPath ? `<path d="${protPath}" fill="none" stroke="#FF8A2B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="filter: drop-shadow(0 0 6px rgba(255,138,43,0.45));"/>` : ''}
+            ${protCoords.map(c => `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="3.4" fill="#FF8A2B" stroke="#1B1714" stroke-width="1.1" class="cursor-pointer" onmousemove="showChartTooltip(event, '${c.label} • Protein = ${c.v}g')" onmouseleave="hideChartTooltip()"></circle>`).join('')}
+            ${calCoords.map(c => `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="3.2" fill="#FFB36B" stroke="#1B1714" stroke-width="1" class="cursor-pointer" onmousemove="showChartTooltip(event, '${c.label} • Calories = ${c.v} kcal')" onmouseleave="hideChartTooltip()"></circle>`).join('')}
+          </svg>
+          <div class="flex justify-between text-[10px] text-stone-400 mt-1 tabular-nums px-6">
+            <span>${last14[0]?.label || ''}</span>
+            <span class="text-amber-200 font-medium">${todayProt}g P • ${todayCal} kcal</span>
+            <span>${last14[last14.length - 1]?.label || ''}</span>
+          </div>
+        `;
+      }
+
+      // 3. Daily Core Habits Completion Line Graph (only plot days with at least 1 habit done or data logged)
+      const habitPts = last14.map(item => {
+        if (!item.day) return { label: item.label, v: null, done: 0, total: 6 };
+        const c = computeDailyHabitCompletion(item.day);
+        return { label: item.label, v: c.done > 0 ? c.pct : null, done: c.done, total: c.total };
+      });
+      const curHab = computeDailyHabitCompletion(d);
+      const habLabel = document.getElementById('overview-habits-trend-label');
+      if (habLabel) habLabel.textContent = `${curHab.done} / ${curHab.total} today`;
+      const habChartEl = document.getElementById('overview-habits-chart');
+      if (habChartEl) {
+        habChartEl.innerHTML = buildSingleLineSvg(habitPts, {
+          stroke: '#FF8A2B',
+          minVal: 0,
+          maxVal: 100,
+          unit: '%',
+          summaryText: `${curHab.done}/${curHab.total} (${curHab.pct}%)`
+        });
+      }
+    }
+
+    function addCalendarEvent() {
+      const time = document.getElementById('cal-event-time').value || '09:00';
+      const duration = parseInt(document.getElementById('cal-event-duration').value, 10) || 60;
+      const titleInp = document.getElementById('cal-event-title');
+      const title = titleInp.value.trim();
+      if (!title) return;
+      const d = getDay(state.selectedDate);
+      d.events.push({ id: 'ev_' + Date.now(), time, duration, title, done: false });
+      d.events.sort((a, b) => (a.time || '').localeCompare(b.time || ''));
+      titleInp.value = '';
+      renderOverview();
+      saveState('Event added');
+    }
+
+    function openEventEditor(id) {
+      const d = getDay(state.selectedDate);
+      const ev = d.events.find(e => e.id === id);
+      if (!ev) return;
+      document.getElementById('edit-ev-id').value = ev.id;
+      document.getElementById('edit-ev-time').value = ev.time || '09:00';
+      document.getElementById('edit-ev-duration').value = String(ev.duration || 60);
+      document.getElementById('edit-ev-title').value = ev.title || '';
+      document.getElementById('edit-ev-gcal').href = buildGCalUrl(state.selectedDate, ev);
+      document.getElementById('cal-editor-bar').classList.remove('hidden');
+    }
+
+    function closeEventEditor() {
+      document.getElementById('cal-editor-bar').classList.add('hidden');
+    }
+
+    function saveEditedEvent() {
+      const id = document.getElementById('edit-ev-id').value;
+      const d = getDay(state.selectedDate);
+      const ev = d.events.find(e => e.id === id);
+      if (!ev) return;
+      ev.time = document.getElementById('edit-ev-time').value || '09:00';
+      ev.duration = parseInt(document.getElementById('edit-ev-duration').value, 10) || 60;
+      ev.title = document.getElementById('edit-ev-title').value.trim() || ev.title;
+      d.events.sort((a, b) => (a.time || '').localeCompare(b.time || ''));
+      closeEventEditor();
+      renderOverview();
+      saveState('Event updated');
+    }
+
+    function toggleEditedEventDone() {
+      const id = document.getElementById('edit-ev-id').value;
+      const d = getDay(state.selectedDate);
+      const ev = d.events.find(e => e.id === id);
+      if (ev) ev.done = !ev.done;
+      renderOverview();
+      saveState();
+    }
+
+    function moveEditedEvent(daysDelta) {
+      const id = document.getElementById('edit-ev-id').value;
+      const curDay = getDay(state.selectedDate);
+      const idx = curDay.events.findIndex(e => e.id === id);
+      if (idx === -1) return;
+      const [ev] = curDay.events.splice(idx, 1);
+      const dt = new Date(state.selectedDate + 'T12:00:00');
+      dt.setDate(dt.getDate() + daysDelta);
+      const nextKey = dt.toISOString().split('T')[0];
+      const nextDay = getDay(nextKey);
+      nextDay.events.push(ev);
+      nextDay.events.sort((a, b) => (a.time || '').localeCompare(b.time || ''));
+      closeEventEditor();
+      renderOverview();
+      saveState(`Moved to ${nextKey}`);
+    }
+
+    function deleteEditedEvent() {
+      const id = document.getElementById('edit-ev-id').value;
+      const d = getDay(state.selectedDate);
+      d.events = d.events.filter(ev => ev.id !== id);
+      closeEventEditor();
+      renderOverview();
+      saveState('Event removed');
+    }
+
+    function quickFillHour(hour) {
+      const hh = String(hour).padStart(2, '0');
+      document.getElementById('cal-event-time').value = `${hh}:00`;
+      const inp = document.getElementById('cal-event-title');
+      inp.focus();
+    }
+
+    function importICS(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const text = ev.target.result;
+          const blocks = text.split('BEGIN:VEVENT').slice(1);
+          let imported = 0;
+          blocks.forEach(block => {
+            const summaryMatch = block.match(/SUMMARY(?:;[^:]*)?:(.+)/);
+            const dtStartMatch = block.match(/DTSTART(?:;[^:]*)?:(\d{8})(?:T(\d{4})\d{2})?/);
+            if (!summaryMatch || !dtStartMatch) return;
+            const title = summaryMatch[1].replace(/\\,/g, ',').trim();
+            const ds = dtStartMatch[1];
+            const dateKey = `${ds.slice(0,4)}-${ds.slice(4,6)}-${ds.slice(6,8)}`;
+            const time = dtStartMatch[2] ? `${dtStartMatch[2].slice(0,2)}:${dtStartMatch[2].slice(2,4)}` : '09:00';
+            const day = getDay(dateKey);
+            if (!day.events.some(e => e.title === title && e.time === time)) {
+              day.events.push({ id: 'ics_' + Date.now() + '_' + imported, time, duration: 60, title, done: false });
+              day.events.sort((a, b) => (a.time || '').localeCompare(b.time || ''));
+              imported++;
+            }
+          });
+          renderOverview();
+          saveState(`Imported ${imported} event${imported === 1 ? '' : 's'}`);
+        } catch {
+          showToast('Could not read .ics file');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function buildGCalUrl(dateStr, ev) {
+      const baseDate = dateStr.replace(/-/g, '');
+      const [hh, mm] = (ev.time || '09:00').split(':').map(n => parseInt(n, 10) || 0);
+      const dur = parseInt(ev.duration, 10) || 60;
+      const totalEnd = Math.min(23 * 60 + 59, hh * 60 + mm + dur);
+      const endH = String(Math.floor(totalEnd / 60)).padStart(2, '0');
+      const endM = String(totalEnd % 60).padStart(2, '0');
+      const start = `${baseDate}T${String(hh).padStart(2, '0')}${String(mm).padStart(2, '0')}00`;
+      const end = `${baseDate}T${endH}${endM}00`;
+      return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(ev.title)}&dates=${start}/${end}`;
+    }
+
+    function renderCalendarTimeline(d) {
+      const events = d.events || [];
+      document.getElementById('calendar-count-label').textContent = `${events.length} event${events.length === 1 ? '' : 's'}`;
+      const START_HOUR = 0;
+      const END_HOUR = 24;
+      const HOUR_HEIGHT = 44;
+
+      let html = '';
+      for (let h = START_HOUR; h <= END_HOUR; h++) {
+        const label = (h === 0 || h === 24) ? '12 AM' : h < 12 ? `${h} AM` : h === 12 ? '12 PM' : `${h - 12} PM`;
+        html += `<div class="gcal-hour-row">
+          <div class="gcal-hour-label">${label}</div>
+          <div class="gcal-hour-line" onclick="quickFillHour(${h % 24})" title="Click to add event at ${label}"></div>
+        </div>`;
+      }
+
+      // Live current-time indicator line when viewing today
+      const now = new Date();
+      const nowDateKey = getLocalTodayKey();
+      if (state.selectedDate === nowDateKey) {
+        const minsFromStart = (now.getHours() - START_HOUR) * 60 + now.getMinutes();
+        if (minsFromStart >= 0 && minsFromStart <= (END_HOUR - START_HOUR + 1) * 60) {
+          const topPx = 8 + (minsFromStart / 60) * HOUR_HEIGHT;
+          html += `<div class="gcal-now-line" style="top:${topPx}px;"></div>`;
+        }
+      }
+
+      // Render positioned event blocks
+      events.forEach(ev => {
+        const [hh, mm] = (ev.time || '09:00').split(':').map(n => parseInt(n, 10) || 0);
+        const clampedH = Math.max(START_HOUR, Math.min(END_HOUR, hh));
+        const topPx = 8 + ((clampedH - START_HOUR) * 60 + mm) / 60 * HOUR_HEIGHT;
+        const dur = parseInt(ev.duration, 10) || 60;
+        const heightPx = Math.max(30, (dur / 60) * HOUR_HEIGHT - 3);
+        const hDisp = hh === 0 ? 12 : hh > 12 ? hh - 12 : hh;
+        const ampm = hh >= 12 ? 'PM' : 'AM';
+        const timeStr = `${hDisp}:${String(mm).padStart(2, '0')} ${ampm}`;
+
+        html += `<div class="gcal-event-block ${ev.done ? 'done' : ''}" style="top:${topPx}px; height:${heightPx}px;" onclick="openEventEditor('${ev.id}')">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold truncate ${ev.done ? 'line-through text-stone-300' : 'text-white'}">${ev.title}</span>
+            <span class="text-[10px] text-amber-200/90 shrink-0 tabular-nums">${timeStr}</span>
+          </div>
+          ${heightPx >= 46 ? `<div class="text-[10px] text-stone-300/80 mt-0.5">${dur} min • click to edit or move</div>` : ''}
+        </div>`;
+      });
+
+      const container = document.getElementById('overview-calendar-timeline');
+      if (container) container.innerHTML = html;
+    }
+
+    function toggleCalendarEvent(id) {
+      const d = getDay(state.selectedDate);
+      const ev = d.events.find(e => e.id === id);
+      if (ev) ev.done = !ev.done;
+      renderOverview();
+      saveState();
+    }
+
+    function deleteCalendarEvent(e, id) {
+      e.stopPropagation();
+      const d = getDay(state.selectedDate);
+      d.events = d.events.filter(ev => ev.id !== id);
+      renderOverview();
+      saveState('Event removed');
+    }
+
+    function checkboxSvg(checked) {
+      return checked
+        ? `<span class="w-5 h-5 rounded-md bg-orange-500 flex items-center justify-center shrink-0 shadow-[0_0_10px_rgba(245,133,41,0.5)]">
+             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+           </span>`
+        : `<span class="inline-block w-5 h-5 rounded-md border border-stone-400/80 bg-black/30 shrink-0"></span>`;
+    }
+
+    function isWorkoutDone(d) {
+      if (!d) return false;
+      return Object.values(d.exercises || {}).some(e => e.done);
+    }
+    function isPianoDone(d) {
+      if (!d) return false;
+      return Object.values(d.pianoItems || {}).some(Boolean) || d.pianoRating > 0;
+    }
+    function isMobilityDone(d) {
+      if (!d) return false;
+      return Object.values(d.morningStretch || {}).some(Boolean) && Boolean(d.creatine);
+    }
+    function isLearningDone(d) {
+      if (!d) return false;
+      return Boolean(d.learningDone);
+    }
+
+    function shiftDate(delta) {
+      const dt = new Date(state.selectedDate + 'T12:00:00');
+      dt.setDate(dt.getDate() + delta);
+      state.selectedDate = dt.toISOString().split('T')[0];
+      renderAll();
+      saveState();
+    }
+
+    function setSelectedDate(val) {
+      if (!val) return;
+      state.selectedDate = val;
+      renderAll();
+      saveState();
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('tab-' + tabId).classList.add('active');
+      document.querySelectorAll('.nav-link[data-tab], .dock-btn[data-tab]').forEach(b => {
+        b.classList.toggle('active', b.dataset.tab === tabId);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function getWeekDates(dateStr) {
+      const dt = new Date(dateStr + 'T12:00:00');
+      const dayOfWeek = dt.getDay();
+      const start = new Date(dt);
+      start.setDate(dt.getDate() - dayOfWeek);
+      const arr = [];
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(start);
+        d.setDate(start.getDate() + i);
+        arr.push(d.toISOString().split('T')[0]);
+      }
+      return arr;
+    }
+
+    function calcStreak(fn) {
+      let streak = 0;
+      const dt = new Date(state.selectedDate + 'T12:00:00');
+      for (let i = 0; i < 365; i++) {
+        const key = dt.toISOString().split('T')[0];
+        if (fn(state.days[key])) {
+          streak++;
+          dt.setDate(dt.getDate() - 1);
+        } else break;
+      }
+      return streak;
+    }
+
+    function updateGoal(key, val) {
+      const num = parseInt(val, 10);
+      if (num > 0) {
+        state.goals[key] = num;
+        renderOverview();
+        renderNutrition();
+        saveState('Goal updated');
+      }
+    }
+
+    function toggleOverviewItem(type) {
+      const d = getDay(state.selectedDate);
+      if (type === 'workout') {
+        const firstId = state.trainingMode === 'vacation' ? VACATION_EXERCISES[0].id : WORKOUT_SPLITS[state.activeSplit][0].id;
+        const done = isWorkoutDone(d);
+        if (done) Object.keys(d.exercises).forEach(k => d.exercises[k].done = false);
+        else d.exercises[firstId] = { ...(d.exercises[firstId] || {}), done: true };
+      } else if (type === 'morningRoutine') {
+        const all = MORNING_ROUTINE_ITEMS.every(i => d.morningRoutine[i.id]);
+        MORNING_ROUTINE_ITEMS.forEach(i => d.morningRoutine[i.id] = !all);
+      } else if (type === 'morningStretch') {
+        const all = MORNING_STRETCH_ITEMS.every(i => d.morningStretch[i.id]);
+        MORNING_STRETCH_ITEMS.forEach(i => d.morningStretch[i.id] = !all);
+      } else if (type === 'creatine') {
+        d.creatine = !d.creatine;
+      } else if (type === 'piano') {
+        const done = isPianoDone(d);
+        if (done) { PIANO_ITEMS.forEach(i => d.pianoItems[i.id] = false); d.pianoRating = 0; }
+        else d.pianoItems.p_main = true;
+      } else if (type === 'learning') {
+        d.learningDone = !d.learningDone;
+      }
+      renderAll();
+      saveState();
+    }
+
+    function renderOverview() {
+      const d = getDay(state.selectedDate);
+      const datePickerEl = document.getElementById('date-picker');
+      if (datePickerEl) datePickerEl.value = state.selectedDate;
+      const heroSubEl = document.getElementById('hero-date-subtitle');
+      if (heroSubEl) heroSubEl.textContent = `Active date: ${state.selectedDate} • All checkoffs auto-save to your browser.`;
+
+      const checks = [
+        { key: 'workout', label: 'Workout Completed', done: isWorkoutDone(d) },
+        { key: 'morningRoutine', label: 'Morning Routine', done: MORNING_ROUTINE_ITEMS.every(i => d.morningRoutine[i.id]) },
+        { key: 'morningStretch', label: 'Morning Stretch', done: MORNING_STRETCH_ITEMS.every(i => d.morningStretch[i.id]) },
+        { key: 'creatine', label: 'Morning Creatine', done: Boolean(d.creatine) },
+        { key: 'piano', label: 'Piano Practice', done: isPianoDone(d) },
+        { key: 'learning', label: 'Learning Session', done: isLearningDone(d) }
+      ];
+
+      const doneCount = checks.filter(c => c.done).length;
+      const pct = Math.round((doneCount / checks.length) * 100);
+      document.getElementById('daily-completion-label').textContent = `${doneCount} / ${checks.length} done`;
+      document.getElementById('hero-ring-pct').textContent = `${pct}%`;
+      document.getElementById('hero-ring-arc').style.strokeDashoffset = 326.7 - (326.7 * pct) / 100;
+
+      document.getElementById('overview-daily-checklist').innerHTML = checks.map(c => `
+        <div class="ledger-row" onclick="toggleOverviewItem('${c.key}')">
+          <span class="text-sm ${c.done ? 'line-through text-stone-400' : 'text-white'}">${c.label}</span>
+          ${checkboxSvg(c.done)}
+        </div>
+      `).join('');
+
+      renderCalendarTimeline(d);
+
+      document.getElementById('kpi-piano-streak').textContent = calcStreak(isPianoDone) + 'd';
+      document.getElementById('kpi-workout-streak').textContent = calcStreak(isWorkoutDone) + 'd';
+      document.getElementById('kpi-mobility-streak').textContent = calcStreak(isMobilityDone) + 'd';
+
+      const week = getWeekDates(state.selectedDate);
+      const wCount = week.filter(k => isWorkoutDone(state.days[k])).length;
+      const pCount = week.filter(k => isPianoDone(state.days[k])).length;
+      const lCount = week.filter(k => isLearningDone(state.days[k])).length;
+
+      document.getElementById('kpi-workout-weekly').textContent = `${wCount} / ${state.goals.workoutWeekly}`;
+      document.getElementById('bar-workout-weekly').style.width = Math.min(100, (wCount / state.goals.workoutWeekly) * 100) + '%';
+      document.getElementById('kpi-piano-weekly').textContent = `${pCount} / ${state.goals.pianoWeekly}`;
+      document.getElementById('bar-piano-weekly').style.width = Math.min(100, (pCount / state.goals.pianoWeekly) * 100) + '%';
+      document.getElementById('kpi-learning-weekly').textContent = `${lCount} / ${state.goals.learningWeekly}`;
+      document.getElementById('bar-learning-weekly').style.width = Math.min(100, (lCount / state.goals.learningWeekly) * 100) + '%';
+
+      document.getElementById('goal-workout-input').value = state.goals.workoutWeekly;
+      document.getElementById('goal-piano-input').value = state.goals.pianoWeekly;
+      document.getElementById('goal-learning-input').value = state.goals.learningWeekly;
+      document.getElementById('goal-protein-input').value = state.goals.proteinDaily;
+      document.getElementById('goal-calories-input').value = state.goals.caloriesDaily;
+
+      const kcal = d.foodLogs.reduce((s, f) => s + (Number(f.calories) || 0), 0);
+      const prot = d.foodLogs.reduce((s, f) => s + (Number(f.protein) || 0), 0);
+      const totalOz = d.waterOz !== undefined ? d.waterOz : (d.water * 10);
+      document.getElementById('overview-fuel-summary').textContent = `${totalOz} oz • ${kcal} kcal`;
+      document.getElementById('overview-protein-summary').textContent = `${Math.round(prot)}g protein`;
+
+      renderOverviewLineGraphs(d);
+    }
+
+    function setTrainingMode(mode) {
+      state.trainingMode = mode;
+      document.getElementById('mode-gym-btn').classList.toggle('active', mode === 'gym');
+      document.getElementById('mode-vacation-btn').classList.toggle('active', mode === 'vacation');
+      document.getElementById('split-tabs').style.display = mode === 'gym' ? 'flex' : 'none';
+      renderTraining();
+    }
+
+    function setSplit(split) {
+      state.activeSplit = split;
+      renderTraining();
+    }
+
+    function toggleExercise(id) {
+      const d = getDay(state.selectedDate);
+      const cur = d.exercises[id] || { done: false, value: '' };
+      d.exercises[id] = { ...cur, done: !cur.done };
+      renderAll();
+      saveState();
+    }
+
+    function updateExerciseVal(id, val) {
+      const d = getDay(state.selectedDate);
+      const cur = d.exercises[id] || { done: false, value: '' };
+      d.exercises[id] = { ...cur, value: val };
+      renderProgressionChart();
+      saveState();
+    }
+
+    function updateExerciseTarget(id, val) {
+      if (!state.exerciseTargets) state.exerciseTargets = {};
+      state.exerciseTargets[id] = val.trim();
+      saveState('Sets/reps updated');
+    }
+
+    function addCustomExercise() {
+      const inp = document.getElementById('new-exercise-input');
+      const name = inp.value.trim();
+      if (!name) return;
+      state.customExercises[state.activeSplit].push({
+        id: 'cust_' + Date.now(),
+        name,
+        target: state.activeSplit === 'Cardio' ? '20 min' : '3x8',
+        unit: state.activeSplit === 'Cardio' ? 'dist / min' : 'lbs',
+        isCustom: true
+      });
+      inp.value = '';
+      renderTraining();
+      saveState('Exercise added');
+    }
+
+    function deleteCustomExercise(e, id) {
+      e.stopPropagation();
+      state.customExercises[state.activeSplit] = state.customExercises[state.activeSplit].filter(x => x.id !== id);
+      renderTraining();
+      saveState('Removed');
+    }
+
+    function toggleGroupItem(group, id) {
+      const d = getDay(state.selectedDate);
+      d[group][id] = !d[group][id];
+      renderAll();
+      saveState();
+    }
+
+    function toggleMasterGroup(group) {
+      const d = getDay(state.selectedDate);
+      const items = group === 'morningRoutine' ? MORNING_ROUTINE_ITEMS : group === 'morningStretch' ? MORNING_STRETCH_ITEMS : NIGHT_STRETCH_ITEMS;
+      const all = items.every(i => d[group][i.id]);
+      items.forEach(i => d[group][i.id] = !all);
+      renderAll();
+      saveState();
+    }
+
+    function setProgressionExercise(id) {
+      state.progressionExerciseId = id;
+      renderProgressionChart();
+    }
+
+    function renderProgressionChart() {
+      const allEx = [];
+      ['Push', 'Pull', 'Legs', 'Cardio'].forEach(sp => {
+        WORKOUT_SPLITS[sp].forEach(e => allEx.push({ ...e, sp }));
+        (state.customExercises[sp] || []).forEach(e => allEx.push({ ...e, sp }));
+      });
+      const sel = document.getElementById('progression-select');
+      sel.innerHTML = allEx.map(e => `<option value="${e.id}" ${e.id === state.progressionExerciseId ? 'selected' : ''}>${e.sp}: ${e.name}</option>`).join('');
+
+      const pts = Object.keys(state.days).sort().map(date => {
+        const v = parseFloat(state.days[date]?.exercises?.[state.progressionExerciseId]?.value);
+        return !isNaN(v) && v > 0 ? { date, v } : null;
+      }).filter(Boolean);
+
+      const box = document.getElementById('progression-chart-container');
+      if (pts.length === 0) {
+        box.innerHTML = `<div class="text-xs text-stone-400 text-center py-6">Enter a weight or number above to plot your curve.</div>`;
+        return;
+      }
+      const maxV = Math.max(...pts.map(p => p.v), 10);
+      const minV = Math.min(...pts.map(p => p.v), 0);
+      const span = Math.max(maxV - minV, 5);
+      const w = 420, h = 110, pad = 16;
+      const coords = pts.map((p, i) => {
+        const x = pts.length === 1 ? w / 2 : pad + (i / (pts.length - 1)) * (w - pad * 2);
+        const y = h - pad - ((p.v - minV) / span) * (h - pad * 2);
+        return `${x},${y}`;
+      }).join(' ');
+
+      box.innerHTML = `
+        <svg viewBox="0 0 ${w} ${h}" class="w-full h-28">
+          <polyline fill="none" stroke="#F58529" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${coords}" />
+          ${pts.map((p, i) => {
+            const x = pts.length === 1 ? w / 2 : pad + (i / (pts.length - 1)) * (w - pad * 2);
+            const y = h - pad - ((p.v - minV) / span) * (h - pad * 2);
+            return `<circle cx="${x}" cy="${y}" r="4" fill="#F58529" stroke="#fff" stroke-width="1.5"/>`;
+          }).join('')}
+        </svg>
+        <div class="flex justify-between text-[11px] text-stone-400 mt-1 tabular-nums">
+          <span>${pts[0].date}</span>
+          <span class="text-amber-200 font-medium">Latest: ${pts[pts.length - 1].v}</span>
+        </div>
+      `;
+    }
+
+    function renderTraining() {
+      const d = getDay(state.selectedDate);
+      document.querySelectorAll('.split-btn').forEach(b => {
+        const active = b.dataset.split === state.activeSplit;
+        b.classList.toggle('bg-white', active);
+        b.classList.toggle('text-black', active);
+        b.classList.toggle('text-white', false);
+        b.classList.toggle('text-stone-300', !active);
+      });
+
+      const list = state.trainingMode === 'vacation'
+        ? VACATION_EXERCISES
+        : [...WORKOUT_SPLITS[state.activeSplit], ...(state.customExercises[state.activeSplit] || [])];
+
+      document.getElementById('exercise-list').innerHTML = list.map(ex => {
+        const e = d.exercises[ex.id] || { done: false, value: '' };
+        const customTarget = (state.exerciseTargets && state.exerciseTargets[ex.id]) || ex.target;
+        return `
+          <div class="ledger-row !cursor-default">
+            <div class="flex items-center gap-3 flex-1 min-w-0">
+              <div class="cursor-pointer shrink-0" onclick="toggleExercise('${ex.id}')">${checkboxSvg(e.done)}</div>
+              <div class="min-w-0 flex-1">
+                <div class="text-sm cursor-pointer ${e.done ? 'line-through text-stone-400' : 'text-white'}" onclick="toggleExercise('${ex.id}')">${ex.name} ${ex.isCustom ? `<button onclick="deleteCustomExercise(event,'${ex.id}')" class="ml-2 text-stone-400 hover:text-red-400">&times;</button>` : ''}</div>
+                <input type="text" class="bg-transparent text-[11px] text-amber-200/80 border-b border-transparent hover:border-white/20 focus:border-amber-400 outline-none w-24 mt-0.5 tabular-nums" value="${customTarget}" placeholder="sets x reps" onchange="updateExerciseTarget('${ex.id}', this.value)" title="Click to edit sets/reps" />
+              </div>
+            </div>
+            <input type="text" class="field-input !w-24 tabular-nums" value="${e.value || ''}" placeholder="${ex.unit}" onchange="updateExerciseVal('${ex.id}', this.value)" />
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('morning-routine-list').innerHTML = MORNING_ROUTINE_ITEMS.map(i => `
+        <div class="ledger-row" onclick="toggleGroupItem('morningRoutine','${i.id}')">
+          <span class="text-sm ${d.morningRoutine[i.id] ? 'line-through text-stone-400' : 'text-white'}">${i.name}</span>
+          ${checkboxSvg(d.morningRoutine[i.id])}
+        </div>`).join('');
+
+      document.getElementById('morning-stretch-list').innerHTML = MORNING_STRETCH_ITEMS.map(i => `
+        <div class="ledger-row" onclick="toggleGroupItem('morningStretch','${i.id}')">
+          <span class="text-sm ${d.morningStretch[i.id] ? 'line-through text-stone-400' : 'text-white'}">${i.name}</span>
+          ${checkboxSvg(d.morningStretch[i.id])}
+        </div>`).join('');
+
+      document.getElementById('night-stretch-list').innerHTML = NIGHT_STRETCH_ITEMS.map(i => `
+        <div class="ledger-row" onclick="toggleGroupItem('nightStretch','${i.id}')">
+          <span class="text-sm ${d.nightStretch[i.id] ? 'line-through text-stone-400' : 'text-white'}">${i.name}</span>
+          ${checkboxSvg(d.nightStretch[i.id])}
+        </div>`).join('');
+
+      renderProgressionChart();
+    }
+
+    function setWater(idx) {
+      const d = getDay(state.selectedDate);
+      const curOz = d.waterOz !== undefined ? d.waterOz : (d.water * 10);
+      const isFilled = idx <= d.water;
+      // Add or subtract exactly 10 oz while preserving any custom water amounts (e.g. 15 oz -> 25 oz -> 15 oz)
+      d.waterOz = isFilled ? Math.max(0, curOz - 10) : curOz + 10;
+      d.water = Math.min(12, Math.floor(d.waterOz / 10));
+      renderNutrition();
+      renderOverview();
+      saveState(isFilled ? 'Removed 10 oz' : 'Added 10 oz');
+    }
+
+    function addCustomWater() {
+      const inp = document.getElementById('custom-water-input');
+      const oz = parseInt(inp.value, 10);
+      if (!oz || oz <= 0) return;
+      const d = getDay(state.selectedDate);
+      const cur = d.waterOz !== undefined ? d.waterOz : (d.water * 10);
+      d.waterOz = cur + oz;
+      d.water = Math.min(12, Math.floor(d.waterOz / 10));
+      inp.value = '';
+      renderNutrition();
+      renderOverview();
+      saveState(`Added ${oz} oz water`);
+    }
+
+    function toggleSimpleFlag(key) {
+      const d = getDay(state.selectedDate);
+      d[key] = !d[key];
+      renderAll();
+      saveState();
+    }
+
+    function estimateFood() {
+      const raw = document.getElementById('food-input').value.trim();
+      if (!raw) return;
+      const parts = raw.split(/,|;|\band\b|\+/i).map(s => s.trim()).filter(Boolean);
+      let kcal = 0, protein = 0;
+      const tips = [];
+
+      parts.forEach(part => {
+        const lower = part.toLowerCase();
+        // Match explicit weight/volume units first
+        const gMatch = lower.match(/(\d+(?:\.\d+)?)\s*(?:g|grams?)\b/);
+        const ozMatch = lower.match(/(\d+(?:\.\d+)?)\s*(?:oz|ounces?)\b/);
+        const lbMatch = lower.match(/(\d+(?:\.\d+)?)\s*(?:lb|lbs|pounds?)\b/);
+        // Match explicit multipliers like "muffin x 2", "x2", "2x", or leading numeric/word counts
+        const trailingMultMatch = lower.match(/(?:x|×|\*)\s*(\d+(?:\.\d+)?)\b/);
+        const leadingMultMatch = lower.match(/\b(\d+(?:\.\d+)?)\s*(?:x|×|\*)\b/);
+        const digitCountMatch = lower.match(/(?:^|\s)(\d+(?:\.\d+)?)(?=\s|$)/);
+        const wordCountMatch = lower.match(/\b(one|two|three|four|five|six|seven|eight|nine|ten|half|a|an)\b/);
+        const qty = trailingMultMatch
+          ? parseFloat(trailingMultMatch[1])
+          : leadingMultMatch
+            ? parseFloat(leadingMultMatch[1])
+            : digitCountMatch
+              ? parseFloat(digitCountMatch[1])
+              : (wordCountMatch ? WORD_NUMBERS[wordCountMatch[1]] : 1);
+
+        // Sort keys by length descending so more specific phrases match first (e.g., "egg white" before "egg")
+        const found = FOOD_DB.find(f => f.keys.some(k => lower.includes(k)));
+        if (found) {
+          if (gMatch) {
+            const grams = parseFloat(gMatch[1]);
+            const per100Kcal = found.perServing ? (found.kcal / 50) * 100 : found.kcal;
+            const per100Prot = found.perServing ? (found.protein / 50) * 100 : found.protein;
+            kcal += (per100Kcal * grams) / 100;
+            protein += (per100Prot * grams) / 100;
+            tips.push(`${grams}g ${found.keys[0]}: ${found.tip}`);
+          } else if (ozMatch) {
+            const grams = parseFloat(ozMatch[1]) * 28.35;
+            const per100Kcal = found.perServing ? (found.kcal / 50) * 100 : found.kcal;
+            const per100Prot = found.perServing ? (found.protein / 50) * 100 : found.protein;
+            kcal += (per100Kcal * grams) / 100;
+            protein += (per100Prot * grams) / 100;
+            tips.push(`${ozMatch[1]} oz ${found.keys[0]} ≈ ${Math.round(grams)}g.`);
+          } else if (lbMatch) {
+            const grams = parseFloat(lbMatch[1]) * 453.6;
+            kcal += (found.kcal * grams) / 100;
+            protein += (found.protein * grams) / 100;
+            tips.push(`${lbMatch[1]} lb ${found.keys[0]} ≈ ${Math.round(grams)}g.`);
+          } else if (found.perServing) {
+            kcal += found.kcal * qty;
+            protein += found.protein * qty;
+            tips.push(`${qty}× ${found.keys[0]}: ${found.tip}`);
+          } else {
+            // Default 100g per serving when no unit is provided
+            kcal += found.kcal * qty;
+            protein += found.protein * qty;
+            tips.push(`${qty}× (~${qty * 100}g) ${found.keys[0]}: ${found.tip}`);
+          }
+        } else {
+          const grams = gMatch ? parseFloat(gMatch[1]) : (ozMatch ? parseFloat(ozMatch[1]) * 28.35 : 100 * qty);
+          kcal += grams * 1.4;
+          protein += grams * 0.1;
+          tips.push(`Couldn't find "${part}" in food list — using editable estimate (${Math.round(grams)}g).`);
+        }
+      });
+
+      lastEstimate = { name: raw, calories: Math.round(kcal), protein: Math.round(protein * 10) / 10 };
+      document.getElementById('est-name-input').value = lastEstimate.name;
+      document.getElementById('est-cal-input').value = lastEstimate.calories;
+      document.getElementById('est-prot-input').value = lastEstimate.protein;
+      document.getElementById('est-portion-tip').textContent = tips.join(' ');
+      document.getElementById('food-estimate-box').classList.remove('hidden');
+    }
+
+    function readEditedEstimate() {
+      const name = document.getElementById('est-name-input').value.trim() || (lastEstimate ? lastEstimate.name : 'Meal');
+      const calories = parseFloat(document.getElementById('est-cal-input').value) || 0;
+      const protein = parseFloat(document.getElementById('est-prot-input').value) || 0;
+      return { name, calories: Math.round(calories), protein: Math.round(protein * 10) / 10 };
+    }
+
+    function logEstimatedFood() {
+      if (!lastEstimate) return;
+      const edited = readEditedEstimate();
+      const d = getDay(state.selectedDate);
+      d.foodLogs.push({ ...edited, id: 'f_' + Date.now() });
+      document.getElementById('food-input').value = '';
+      document.getElementById('food-estimate-box').classList.add('hidden');
+      renderNutrition();
+      renderOverview();
+      saveState(`Logged ${edited.name}`);
+    }
+
+    function saveEstimatedAsPreset() {
+      if (!lastEstimate) return;
+      const edited = readEditedEstimate();
+      const category = document.getElementById('est-cat-input')?.value || 'Snacks';
+      state.savedMeals.push({
+        id: 'pm_' + Date.now(),
+        name: edited.name,
+        category,
+        description: edited.name,
+        calories: edited.calories,
+        protein: edited.protein
+      });
+      renderNutrition();
+      saveState(`Saved preset to ${category}: ${edited.name}`);
+    }
+
+    function setPresetCategory(cat) {
+      activePresetCategory = cat;
+      renderNutrition();
+    }
+
+    function closeFoodEstimate() {
+      document.getElementById('food-estimate-box').classList.add('hidden');
+      lastEstimate = null;
+    }
+
+    function logPresetMeal(id) {
+      const m = state.savedMeals.find(x => x.id === id);
+      if (!m) return;
+      const multInput = document.getElementById(`preset-mult-${id}`);
+      const mult = multInput ? (parseFloat(multInput.value) || 1) : 1;
+      const label = mult === 1 ? m.name : `${mult}× ${m.name}`;
+      getDay(state.selectedDate).foodLogs.push({
+        id: 'f_' + Date.now(),
+        name: label,
+        calories: Math.round(m.calories * mult),
+        protein: Math.round(m.protein * mult * 10) / 10
+      });
+      renderNutrition();
+      renderOverview();
+      saveState(`Logged ${label}`);
+    }
+
+    function deletePresetMeal(e, id) {
+      e.stopPropagation();
+      state.savedMeals = state.savedMeals.filter(x => x.id !== id);
+      renderNutrition();
+      saveState('Preset meal removed');
+    }
+
+    function updatePresetCategory(id, newCat) {
+      const m = state.savedMeals.find(x => x.id === id);
+      if (m) {
+        m.category = newCat;
+        renderNutrition();
+        saveState(`Moved "${m.name}" to ${newCat}`);
+      }
+    }
+
+    function removeFoodLog(id) {
+      const d = getDay(state.selectedDate);
+      d.foodLogs = d.foodLogs.filter(f => f.id !== id);
+      renderNutrition();
+      renderOverview();
+      saveState();
+    }
+
+    function renderNutrition() {
+      const d = getDay(state.selectedDate);
+      const totalOz = d.waterOz !== undefined ? d.waterOz : (d.water * 10);
+      const waterPct = Math.min(100, Math.round((totalOz / 120) * 100));
+      document.getElementById('water-readout').textContent = `${totalOz} / 120 oz`;
+      document.getElementById('water-pct-label').textContent = `${waterPct}%`;
+      document.getElementById('water-progress-bar').style.width = `${waterPct}%`;
+      let wg = '';
+      for (let i = 1; i <= 12; i++) {
+        const filled = i <= d.water;
+        wg += `<button onclick="setWater(${i})" class="h-10 rounded-xl border text-xs font-medium transition-all flex items-center justify-center ${filled ? 'bg-orange-500/80 border-amber-300 text-white shadow-[0_0_12px_rgba(245,133,41,0.45)]' : 'bg-black/30 border-white/15 text-stone-400 hover:border-amber-400/60'}">${filled ? '💧' : i * 10}</button>`;
+      }
+      document.getElementById('water-grid').innerHTML = wg;
+      document.getElementById('creatine-check-icon').innerHTML = checkboxSvg(Boolean(d.creatine));
+
+      const catFiltersEl = document.getElementById('preset-category-filters');
+      if (catFiltersEl) {
+        catFiltersEl.innerHTML = PRESET_CATEGORIES.map(cat => `
+          <button onclick="setPresetCategory('${cat}')" class="glass-pill px-3 py-1 text-[11px] font-medium transition-all ${activePresetCategory === cat ? 'bg-amber-500 text-black border-amber-300' : 'text-stone-300 hover:text-white'}">${cat}</button>
+        `).join('');
+      }
+
+      const filteredPresets = activePresetCategory === 'All'
+        ? state.savedMeals
+        : state.savedMeals.filter(m => (m.category || 'Snacks') === activePresetCategory);
+
+      document.getElementById('saved-meals-list').innerHTML = filteredPresets.length === 0
+        ? `<div class="text-xs text-stone-500 py-2 md:col-span-2 text-center">No presets in <strong>${activePresetCategory}</strong> yet. Estimate a meal above, pick a category, and click "Save Preset".</div>`
+        : filteredPresets.map(m => `
+        <div class="ledger-row !cursor-default">
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-sm text-white truncate">${m.name}</span>
+              <select onchange="updatePresetCategory('${m.id}', this.value)" class="bg-white/10 border border-white/15 rounded px-1.5 py-0.5 text-[9px] uppercase tracking-wider text-amber-200 outline-none cursor-pointer">
+                ${PRESET_CATEGORIES.filter(c => c !== 'All').map(c => `<option value="${c}" class="bg-[#1E1814] text-white" ${(m.category || 'Snacks') === c ? 'selected' : ''}>${c}</option>`).join('')}
+              </select>
+            </div>
+            <div class="text-[11px] text-stone-400 tabular-nums">${m.calories} kcal • ${m.protein}g protein (per 1×)</div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <input type="number" id="preset-mult-${m.id}" value="1" min="0.1" step="0.25" class="field-input !w-14 !py-1 !px-1.5 text-center text-xs tabular-nums" title="Multiplier (e.g. 0.75 or 6)" />
+            <button onclick="logPresetMeal('${m.id}')" class="btn-amber !px-2.5 !py-1 text-[11px] whitespace-nowrap">+ Log</button>
+            <button onclick="deletePresetMeal(event,'${m.id}')" class="text-stone-400 hover:text-red-400 px-1 text-sm leading-none" title="Delete preset">&times;</button>
+          </div>
+        </div>
+      `).join('');
+
+      const kcal = d.foodLogs.reduce((s, f) => s + (Number(f.calories) || 0), 0);
+      const prot = d.foodLogs.reduce((s, f) => s + (Number(f.protein) || 0), 0);
+      document.getElementById('nutrition-totals-text').textContent = `${kcal} / ${state.goals.caloriesDaily} kcal • ${Math.round(prot * 10) / 10} / ${state.goals.proteinDaily}g protein`;
+      const calPct = Math.min(100, Math.round((kcal / state.goals.caloriesDaily) * 100));
+      const protPct = Math.min(100, Math.round((prot / state.goals.proteinDaily) * 100));
+      document.getElementById('cal-pct').textContent = calPct + '%';
+      document.getElementById('cal-bar').style.width = calPct + '%';
+      document.getElementById('prot-pct').textContent = protPct + '%';
+      document.getElementById('prot-bar').style.width = protPct + '%';
+
+      document.getElementById('daily-food-list').innerHTML = d.foodLogs.length === 0
+        ? `<div class="text-xs text-stone-500 py-2">No meals logged today yet.</div>`
+        : d.foodLogs.map(f => `
+            <div class="ledger-row !cursor-default">
+              <div>
+                <div class="text-sm text-white">${f.name}</div>
+                <div class="text-[11px] text-stone-400">${f.calories} kcal • ${f.protein}g protein</div>
+              </div>
+              <button onclick="removeFoodLog('${f.id}')" class="text-stone-400 hover:text-red-400 px-2">&times;</button>
+            </div>`).join('');
+    }
+
+    function updateMainPiece(val) {
+      state.pianoMainPiece = val.trim() || 'Prelude in C Major (J.S. Bach)';
+      renderPiano();
+      saveState();
+    }
+
+    function togglePianoItem(id) {
+      const d = getDay(state.selectedDate);
+      d.pianoItems[id] = !d.pianoItems[id];
+      renderAll();
+      saveState();
+    }
+
+    function setPianoRating(r) {
+      const d = getDay(state.selectedDate);
+      d.pianoRating = d.pianoRating === r ? 0 : r;
+      if (d.pianoRating === 0 && !Object.values(d.pianoItems).some(Boolean)) {
+        d.pianoRating = 0;
+      }
+      renderAll();
+      saveState();
+    }
+
+    function updatePianoNotes(val) {
+      const d = getDay(state.selectedDate);
+      d.pianoNotes = val;
+      saveState('Piano notes saved');
+    }
+
+    function renderPiano() {
+      const d = getDay(state.selectedDate);
+      document.getElementById('piano-main-piece-input').value = state.pianoMainPiece;
+      document.getElementById('piano-checklist').innerHTML = PIANO_ITEMS.map(item => `
+        <div class="ledger-row" onclick="togglePianoItem('${item.id}')">
+          <span class="text-sm ${d.pianoItems[item.id] ? 'line-through text-stone-400' : 'text-white'}">${item.id === 'p_main' ? state.pianoMainPiece : item.name}</span>
+          ${checkboxSvg(Boolean(d.pianoItems[item.id]))}
+        </div>`).join('');
+
+      document.getElementById('piano-rating-btns').innerHTML = [1, 2, 3, 4, 5].map(r => `
+        <button onclick="setPianoRating(${r})" class="w-10 h-10 rounded-xl border text-sm font-medium transition-all ${d.pianoRating === r ? 'bg-orange-500 border-orange-300 text-white shadow-[0_0_14px_rgba(245,133,41,0.55)]' : 'bg-black/30 border-white/15 text-stone-300 hover:border-amber-400'}">${r}</button>
+      `).join('');
+
+      const notesEl = document.getElementById('piano-notes-input');
+      if (notesEl) notesEl.value = d.pianoNotes || '';
+
+      const bars = [];
+      const dt = new Date(state.selectedDate + 'T12:00:00');
+      let activeDays14 = 0;
+      for (let i = 13; i >= 0; i--) {
+        const cur = new Date(dt);
+        cur.setDate(dt.getDate() - i);
+        const key = cur.toISOString().split('T')[0];
+        const day = state.days[key];
+        const done = isPianoDone(day);
+        if (done) activeDays14++;
+        const val = done ? Math.max(day?.pianoRating || 3, 1) : 0;
+        bars.push(`<div class="flex flex-col items-center gap-1 flex-1">
+          <div class="w-full bg-white/5 rounded-t-md h-24 flex items-end overflow-hidden">
+            <div class="w-full rounded-t-md transition-all" style="height:${val * 20}%; background: linear-gradient(180deg, #F58529, rgba(245,133,41,0.35));"></div>
+          </div>
+          <span class="text-[9px] text-stone-500">${cur.getDate()}</span>
+        </div>`);
+      }
+      const countEl = document.getElementById('piano-sessions-count');
+      if (countEl) countEl.textContent = `${activeDays14} / 14 days active`;
+      document.getElementById('piano-chart-container').innerHTML = `<div class="flex items-end gap-1.5">${bars.join('')}</div>`;
+    }
+
+    function toggleModule(id) {
+      state.completedModules[id] = !state.completedModules[id];
+      getDay(state.selectedDate).learningDone = true;
+      renderAll();
+      saveState();
+    }
+
+    function addLearningNote() {
+      const inp = document.getElementById('note-input');
+      const topic = document.getElementById('note-topic').value;
+      const text = inp.value.trim();
+      if (!text) return;
+      state.learningNotes.unshift({ id: 'n_' + Date.now(), date: state.selectedDate, topic, text });
+      getDay(state.selectedDate).learningDone = true;
+      inp.value = '';
+      renderAll();
+      saveState('Note saved');
+    }
+
+    function renderLearning() {
+      document.getElementById('roadmap-psychology').innerHTML = PSYCH_ROADMAP.map(m => `
+        <div class="ledger-row" onclick="toggleModule('${m.id}')">
+          <div>
+            <div class="text-sm ${state.completedModules[m.id] ? 'line-through text-stone-400' : 'text-white'}">${m.title}</div>
+            <div class="text-[11px] text-stone-400">${m.desc}</div>
+          </div>
+          ${checkboxSvg(Boolean(state.completedModules[m.id]))}
+        </div>`).join('');
+
+      document.getElementById('roadmap-finance').innerHTML = FIN_ROADMAP.map(m => `
+        <div class="ledger-row" onclick="toggleModule('${m.id}')">
+          <div>
+            <div class="text-sm ${state.completedModules[m.id] ? 'line-through text-stone-400' : 'text-white'}">${m.title}</div>
+            <div class="text-[11px] text-stone-400">${m.desc}</div>
+          </div>
+          ${checkboxSvg(Boolean(state.completedModules[m.id]))}
+        </div>`).join('');
+
+      document.getElementById('learning-notes-list').innerHTML = state.learningNotes.length === 0
+        ? `<div class="text-xs text-stone-500 py-4">No notes logged yet. Save your first Psychology or Finance takeaway above.</div>`
+        : state.learningNotes.map(n => `
+            <div class="ledger-row !cursor-default flex-col !items-start gap-1">
+              <div class="flex justify-between w-full text-[10px] uppercase tracking-wider text-amber-300">
+                <span>${n.topic}</span><span>${n.date}</span>
+              </div>
+              <div class="text-sm text-stone-100">${n.text}</div>
+            </div>`).join('');
+    }
+
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'life-tracker-2027-backup.json';
+      a.click();
+      showToast('Backup downloaded');
+    }
+
+    function importBackup(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          state = { ...state, ...JSON.parse(ev.target.result) };
+          saveState('Backup restored');
+          renderAll();
+        } catch {
+          showToast('Invalid JSON file');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function renderAll() {
+      renderOverview();
+      renderTraining();
+      renderNutrition();
+      renderPiano();
+      renderLearning();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
