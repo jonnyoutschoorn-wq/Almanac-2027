@@ -1,0 +1,207 @@
+{
+  "selectedDate": "2026-12-20",
+  "trainingMode": "gym",
+  "activeSplit": "Push",
+  "progressionExerciseId": "push_1",
+  "pianoMainPiece": "Prelude in C Major (J.S. Bach)",
+  "goals": {
+    "workoutWeekly": 6,
+    "pianoWeekly": 6,
+    "learningWeekly": 4,
+    "proteinDaily": 160,
+    "caloriesDaily": 3500
+  },
+  "customExercises": {
+    "Push": [
+      {
+        "id": "cust_1797725757055",
+        "name": "Overhead Tricep Extension",
+        "target": "3x8",
+        "unit": "lbs",
+        "isCustom": true
+      }
+    ],
+    "Pull": [],
+    "Legs": [],
+    "Cardio": []
+  },
+  "savedMeals": [
+    {
+      "id": "pm_1797700646209",
+      "name": "Oikos yogurt",
+      "description": "Oikos yogurt",
+      "calories": 90,
+      "protein": 15
+    },
+    {
+      "id": "pm_1797700708588",
+      "name": "Large breakfast",
+      "description": "Large breakfast",
+      "calories": 512,
+      "protein": 33.7
+    },
+    {
+      "id": "pm_1797708734455",
+      "name": "Polish sausage x 2",
+      "description": "Polish sausage x 2",
+      "calories": 440,
+      "protein": 24
+    },
+    {
+      "id": "pm_1797708813095",
+      "name": "Chick fil a honey mustard",
+      "description": "Chick fil a honey mustard",
+      "calories": 60,
+      "protein": 0
+    },
+    {
+      "id": "pm_1797708871485",
+      "name": "200g rice",
+      "description": "200g rice",
+      "calories": 260,
+      "protein": 5.4
+    },
+    {
+      "id": "pm_1797781338930",
+      "name": "Homemade Muffin x 1",
+      "description": "Homemade Muffin x 1",
+      "calories": 300,
+      "protein": 4
+    }
+  ],
+  "completedModules": {},
+  "learningNotes": [],
+  "days": {
+    "2026-12-19": {
+      "exercises": {
+        "push_1": {
+          "done": true,
+          "value": "115"
+        },
+        "push_2": {
+          "done": true,
+          "value": "40"
+        },
+        "push_5": {
+          "done": true,
+          "value": "20"
+        },
+        "push_6": {
+          "done": true,
+          "value": "0"
+        },
+        "cust_1797725757055": {
+          "done": true,
+          "value": "40"
+        }
+      },
+      "morningRoutine": {
+        "mr_bed": true,
+        "mr_journal": true
+      },
+      "morningStretch": {},
+      "nightStretch": {
+        "ns_flow": true,
+        "ns_hips": true,
+        "ns_hamstring": true,
+        "ns_wall": true,
+        "ns_bridge": true
+      },
+      "creatine": true,
+      "water": 8,
+      "foodLogs": [
+        {
+          "name": "4 eggs, 1 apple, 1 banana, two pieces of whole grain toast",
+          "calories": 512,
+          "protein": 33.7,
+          "id": "f_1797699857755"
+        },
+        {
+          "name": "Oikos yogurt",
+          "calories": 90,
+          "protein": 15,
+          "id": "f_1797700647260"
+        },
+        {
+          "name": "grass fed polish sausages x 2",
+          "calories": 440,
+          "protein": 24,
+          "id": "f_1797708688328"
+        },
+        {
+          "name": "Chick fil a honey mustard",
+          "calories": 60,
+          "protein": 0,
+          "id": "f_1797708814421"
+        },
+        {
+          "name": "200g rice",
+          "calories": 260,
+          "protein": 5.4,
+          "id": "f_1797708872161"
+        },
+        {
+          "name": "1 croissant",
+          "calories": 300,
+          "protein": 6,
+          "id": "f_1797725944631"
+        },
+        {
+          "name": "Smash burger and fries",
+          "calories": 950,
+          "protein": 33,
+          "id": "f_1797781091548"
+        }
+      ],
+      "pianoItems": {
+        "p_main": true,
+        "p_scales": true,
+        "p_sight": true
+      },
+      "pianoRating": 4,
+      "learningDone": false,
+      "events": [],
+      "sleepHours": 8.5,
+      "waterOz": 80,
+      "pianoNotes": "Have to remember fingering for B major and minor scales.\n"
+    },
+    "2026-12-20": {
+      "exercises": {},
+      "morningRoutine": {
+        "mr_bed": true,
+        "mr_journal": true,
+        "mr_shower": true
+      },
+      "morningStretch": {
+        "ms_flow": true,
+        "ms_9090_lift": true,
+        "ms_9090_glute": true,
+        "ms_frog": true
+      },
+      "nightStretch": {},
+      "creatine": true,
+      "water": 2,
+      "sleepHours": 9,
+      "foodLogs": [
+        {
+          "name": "4 eggs and 1 banana",
+          "calories": 393,
+          "protein": 26.5,
+          "id": "f_1797781265152"
+        },
+        {
+          "name": "Homemade Muffin x 6",
+          "calories": 1800,
+          "protein": 24,
+          "id": "f_1797781352834"
+        }
+      ],
+      "pianoItems": {},
+      "pianoRating": 0,
+      "pianoNotes": "",
+      "learningDone": false,
+      "events": [],
+      "waterOz": 25
+    }
+  }
+}
